@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VolleyAI - Entrenador</title>
+  <link rel="stylesheet" href="css/perfil.css">
+</head>
+
+<body>
+
+  <main class="app">
+
+    <aside class="sidebar">
+
+      <header class="sidebar-logo">
+        <span class="logo-icon"></span>
+        <section>
+          <h1 class="logo-text">VolleyAI</h1>
+          <small class="logo-sub">Entrenador</small>
+        </section>
+      </header>
+
+      <nav class="sidebar-nav">
+        <li><a class="nav-item" href="dashboard.html">Dashboard</a></li>
+        <li><a class="nav-item active" href="perfil.html">Perfil</a></li>
+        <li><a class="nav-item" href="gestion.html">Deportistas</a></li>
+        <li><a class="nav-item" href="horario.html">Horario</a></li>
+        <li><a class="nav-item" href="estadisticas.html">Estadísticas</a></li>
+        <li><a class="nav-item" href="reportes.html">Reportes</a></li>
+        <li><a class="nav-item" href="analisis.html">Análisis IA</a></li>
+        <li><a class="nav-item" href="configuracion.html">Configuración</a></li>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span class="footer-avatar">AL</span>
+        <section>
+          <strong>Agustín Luligo</strong>
+          <small>Entrenador</small>
+        </section>
+      </footer>
+
+    </aside>
+
+    <section class="main">
+
+      <article class="profile-card">
+
+        <header class="card-title">
+          <span>2.</span> PERFIL DEL ENTRENADOR
+        </header>
+
+        
+
+        <header class="profile-header">
+          <span class="avatar-wrap">AL</span>
+          <section>
+            <h2 class="profile-name">Agustín Luligo</h2>
+            <p class="profile-role">Entrenador de Voleibol</p>
+          </section>
+        </header>
+
+        <section class="info-grid">
+
+          <article>
+            <h3 class="info-section-title">Especialidades</h3>
+            <ul class="spec-list">
+              <li>Entrenamiento técnico</li>
+              <li>Análisis de rendimiento</li>
+              <li>Preparación física</li>
+            </ul>
+          </article>
+
+          <article>
+            <h3 class="info-section-title">Contacto</h3>
+            <ul class="contact-list">
+              <li><i class="fa-solid fa-envelope"></i> agustin.luligo@email.com</li>
+              <li><i class="fa-solid fa-phone"></i> +57 300 123 4567</li>
+              <li><i class="fa-solid fa-location-dot"></i> Popayán, Cauca – Colombia</li>
+            </ul>
+          </article>
+
+        </section>
+
+        <section class="stats-row">
+
+          <article class="stat-card">
+            <h4 class="stat-label">Nivel de actividad</h4>
+            <p class="activity-level">Alta</p>
+            <section class="bar-chart" id="barChart"></section>
+          </article>
+
+          <article class="stat-card">
+            <h4 class="stat-label">Sesiones realizadas</h4>
+            <p class="session-number" id="sessionCounter">0</p>
+            <small>Este mes</small>
+          </article>
+
+        </section>
+
+      </article>
+
+    </section>
+
+  </main>
+
+  <script src="js/perfil.js"></script>
+</body>
+
+</html>

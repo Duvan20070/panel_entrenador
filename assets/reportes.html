@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VolleyAI – Reportes</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/reportes.css">
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <section class="app">
+
+        <aside class="sidebar">
+            <header class="sidebar-logo">
+                <span class="logo-icon"></span>
+                <section>
+                    <p style="font-size:16px;font-weight:700">VolleyAI</p>
+                    <p style="font-size:11px;color:var(--t2)">Entrenador</p>
+                </section>
+            </header>
+            <nav class="sidebar-nav">
+                <li><a class="nav-item" href="dashboard.html">Dashboard</a></li>
+                <li><a class="nav-item" href="perfil.html">Perfil</a></li>
+                <li><a class="nav-item" href="gestion.html">Deportistas</a></li>
+                <li><a class="nav-item" href="horario.html">Horario</a></li>
+                <li><a class="nav-item" href="estadisticas.html">Estadísticas</a></li>
+                <li><a class="nav-item active" href="reportes.html">Reportes</a></li>
+                <li><a class="nav-item" href="analisis.html">Análisis IA</a></li>
+                <li><a class="nav-item" href="configuracion.html">Configuración</a></li>
+            </nav>
+            <footer class="sidebar-foot">
+                <span class="foot-av">AL</span>
+                <section>
+                    <p style="font-size:12px;font-weight:600">Agustín Luligo</p>
+                    <p style="font-size:11px;color:var(--t2)">Entrenador</p>
+                </section>
+            </footer>
+        </aside>
+
+        <main class="main">
+            <h2 class="page-title">6. Reportes</h2>
+
+            <section class="stepper">
+                <article class="step active" id="step1Tab" onclick="goStep(1)">
+                    <span class="step-num">1</span>
+                    <p class="step-label">Filtros</p>
+                </article>
+                <span class="step-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                <article class="step" id="step2Tab" onclick="goStep(2)">
+                    <span class="step-num">2</span>
+                    <p class="step-label">Vista previa</p>
+                </article>
+                <span class="step-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+                <article class="step" id="step3Tab" onclick="goStep(3)">
+                    <span class="step-num">3</span>
+                    <p class="step-label">Exportar</p>
+                </article>
+            </section>
+
+            <section id="viewStep1">
+                <section class="two-col">
+
+                    <article class="panel">
+
+                        <p class="field-label">Tipo de reporte</p>
+                        <section class="radio-group">
+                            <label class="radio-opt">
+                                <input type="radio" name="tipo" value="Individual" checked onchange="updatePreview()" />
+                                <span class="radio-circle"></span>
+                                <span class="radio-text">Individual</span>
+                            </label>
+                            <label class="radio-opt">
+                                <input type="radio" name="tipo" value="Grupal" onchange="updatePreview()" />
+                                <span class="radio-circle"></span>
+                                <span class="radio-text">Grupal</span>
+                            </label>
+                            <label class="radio-opt">
+                                <input type="radio" name="tipo" value="Por fechas" onchange="updatePreview()" />
+                                <span class="radio-circle"></span>
+                                <span class="radio-text">Por fechas</span>
+                            </label>
+                        </section>
+
+                        <p class="field-label">Deportista</p>
+                        <select class="styled-sel" id="selDeportista" onchange="updatePreview()">
+                            <option value="Juan Pérez">Juan Pérez</option>
+                            <option value="María González">María González</option>
+                            <option value="Carlos Ramírez">Carlos Ramírez</option>
+                            <option value="Sofía Ortega">Sofía Ortega</option>
+                            <option value="Andrés López">Andrés López</option>
+                        </select>
+
+                        <p class="field-label">Rango de fechas</p>
+                        <section class="date-wrap">
+                            <input class="date-inp" type="date" id="dateFrom" onchange="updatePreview()" />
+                            <input class="date-inp" type="date" id="dateTo" onchange="updatePreview()" />
+                        </section>
+
+                        <p class="field-label">Incluir</p>
+                        <section class="check-group">
+                            <label class="check-opt">
+                                <input type="checkbox" id="chkRend" checked onchange="updatePreview()" />
+                                <span class="check-box"><i class="fa-solid fa-check"></i></span>
+                                <span class="check-text">Rendimiento</span>
+                            </label>
+                            <label class="check-opt">
+                                <input type="checkbox" id="chkAsis" checked onchange="updatePreview()" />
+                                <span class="check-box"><i class="fa-solid fa-check"></i></span>
+                                <span class="check-text">Asistencia</span>
+                            </label>
+                            <label class="check-opt">
+                                <input type="checkbox" id="chkEjer" checked onchange="updatePreview()" />
+                                <span class="check-box"><i class="fa-solid fa-check"></i></span>
+                                <span class="check-text">Ejercicios</span>
+                            </label>
+                            <label class="check-opt">
+                                <input type="checkbox" id="chkErr" checked onchange="updatePreview()" />
+                                <span class="check-box"><i class="fa-solid fa-check"></i></span>
+                                <span class="check-text">Errores</span>
+                            </label>
+                            <label class="check-opt">
+                                <input type="checkbox" id="chkRec" checked onchange="updatePreview()" />
+                                <span class="check-box"><i class="fa-solid fa-check"></i></span>
+                                <span class="check-text">Recomendaciones</span>
+                            </label>
+                        </section>
+                    </article>
+
+                    <article class="preview-card" id="previewCard">
+                        <p class="preview-title" id="pvTitle">Reporte Individual</p>
+                        <p class="preview-sub" id="pvSub">Juan Pérez</p>
+                        <p class="preview-date" id="pvDate"></p>
+
+                        <section class="donut-wrap" id="pvRendWrap">
+                            <svg class="donut" width="140" height="140" viewBox="0 0 140 140">
+                                <circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,0.05)"
+                                    stroke-width="14" />
+                                <circle id="donutArc" cx="70" cy="70" r="54" fill="none" stroke="url(#donutGrad)"
+                                    stroke-width="14" stroke-linecap="round" stroke-dasharray="339.3"
+                                    stroke-dashoffset="339.3" transform="rotate(-90 70 70)"
+                                    style="transition:stroke-dashoffset .8s ease" />
+                                <defs>
+                                    <linearGradient id="donutGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#22d3a5" />
+                                        <stop offset="100%" stop-color="#3b82f6" />
+                                    </linearGradient>
+                                </defs>
+                                <text class="donut-pct" id="donutPctTxt" x="70" y="67" text-anchor="middle"
+                                    dominant-baseline="middle"></text>
+                                <text class="donut-lbl" x="70" y="84" text-anchor="middle">Rendimiento</text>
+                                <text class="donut-lbl" x="70" y="93" text-anchor="middle">promedio</text>
+                            </svg>
+                        </section>
+
+                        <section class="mini-stats" id="pvMiniStats">
+                            <article class="mini-stat" id="pvAsisCard">
+                                <p class="mini-label">Asistencia</p>
+                                <svg class="mini-donut" width="60" height="60" viewBox="0 0 60 60">
+                                    <circle cx="30" cy="30" r="22" fill="none" stroke="rgba(255,255,255,0.05)"
+                                        stroke-width="7" />
+                                    <circle id="miniArc" cx="30" cy="30" r="22" fill="none" stroke="#22d3a5"
+                                        stroke-width="7" stroke-linecap="round" stroke-dasharray="138.2"
+                                        stroke-dashoffset="138.2" transform="rotate(-90 30 30)"
+                                        style="transition:stroke-dashoffset .8s ease" />
+                                    <text id="miniAsisTxt" x="30" y="30" text-anchor="middle" dominant-baseline="middle"
+                                        font-family="JetBrains Mono,monospace" font-size="10" font-weight="700"
+                                        fill="white"></text>
+                                </svg>
+                            </article>
+                            <article class="mini-stat">
+                                <p class="mini-label">Sesiones</p>
+                                <p id="pvSesNum"
+                                    style="font-size:28px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--t1);margin-top:8px">
+                                </p>
+                            </article>
+                        </section>
+
+                        <article class="spark-wrap" id="pvSparkWrap">
+                            <p class="spark-label">Evolución</p>
+                            <svg class="sparkline" id="sparkSvg" viewBox="0 0 220 56" preserveAspectRatio="none"></svg>
+                        </article>
+                    </article>
+
+                </section>
+
+                <section class="step-btns">
+                    <button class="btn-sec" onclick="resetFilters()"><i class="fa-solid fa-rotate-left"></i>
+                        Restablecer</button>
+                    <button class="btn-pri" onclick="goStep(2)"><i class="fa-solid fa-eye"></i> Vista previa</button>
+                </section>
+            </section>
+
+            <section id="viewStep2" style="display:none">
+                <article class="panel" style="margin-bottom:16px">
+                    <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+                        <section>
+                            <p style="font-size:16px;font-weight:700" id="fp2Title"></p>
+                            <p style="font-size:12px;color:var(--t2)" id="fp2Sub"></p>
+                        </section>
+                        <button class="btn-sec" onclick="openFullPreview()"><i class="fa-solid fa-expand"></i> Pantalla
+                            completa</button>
+                    </header>
+                    <section class="fp-grid" id="fp2Grid"></section>
+                    <article class="spark-wrap" id="fp2SparkWrap" style="margin-top:12px">
+                        <p class="spark-label">Evolución del rendimiento</p>
+                        <svg class="sparkline" id="spark2Svg" viewBox="0 0 460 70" preserveAspectRatio="none"
+                            style="height:70px"></svg>
+                    </article>
+                    <section id="fp2Recs" style="margin-top:14px;display:none">
+                        <p class="field-label" style="margin-bottom:10px">Recomendaciones IA</p>
+                        <section id="fp2RecList" style="display:flex;flex-direction:column;gap:8px"></section>
+                    </section>
+                </article>
+                <section class="step-btns">
+                    <button class="btn-sec" onclick="goStep(1)"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+                    <button class="btn-pri" onclick="goStep(3)"><i class="fa-solid fa-file-export"></i>
+                        Exportar</button>
+                </section>
+            </section>
+
+            <section id="viewStep3" style="display:none">
+                <article class="panel" style="margin-bottom:16px">
+                    <p style="font-size:15px;font-weight:700;margin-bottom:6px">Selecciona el formato de exportación</p>
+                    <p style="font-size:12.5px;color:var(--t2);margin-bottom:18px" id="exportSub"></p>
+
+                    <section class="export-opts">
+                        <article class="export-opt selected" data-fmt="pdf" onclick="selectFmt(this)">
+                            <i class="fa-solid fa-file-pdf" style="color:#f87171"></i>
+                            <p>PDF</p>
+                            <small>Documento portátil</small>
+                        </article>
+                        <article class="export-opt" data-fmt="csv" onclick="selectFmt(this)">
+                            <i class="fa-solid fa-file-csv" style="color:#22d3a5"></i>
+                            <p>CSV</p>
+                            <small>Hoja de cálculo</small>
+                        </article>
+                        <article class="export-opt" data-fmt="json" onclick="selectFmt(this)">
+                            <i class="fa-solid fa-file-code" style="color:#60a5fa"></i>
+                            <p>JSON</p>
+                            <small>Datos estructurados</small>
+                        </article>
+                    </section>
+
+                    <section class="progress-wrap" id="progressWrap">
+                        <p style="font-size:13px;color:var(--t2)" id="progressLabel">Generando reporte...</p>
+                        <section class="progress-bar-bg" style="width:100%">
+                            <section class="progress-bar-fill" id="progressFill"></section>
+                        </section>
+                        <p style="font-size:12px;color:var(--t3)" id="progressPct">0%</p>
+                    </section>
+
+                    <section id="exportSuccess" style="display:none;text-align:center;padding:20px 0">
+                        <i class="fa-solid fa-circle-check"
+                            style="font-size:36px;color:var(--green);margin-bottom:10px"></i>
+                        <p style="font-size:15px;font-weight:600;margin-bottom:4px">¡Reporte exportado!</p>
+                        <p style="font-size:12.5px;color:var(--t2)" id="exportSuccessMsg"></p>
+                    </section>
+                </article>
+
+                <section class="step-btns">
+                    <button class="btn-sec" onclick="goStep(2)"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+                    <button class="btn-green" id="btnExport" onclick="doExport()"><i class="fa-solid fa-download"></i>
+                        Exportar ahora</button>
+                    <button class="btn-sec" style="display:none" id="btnNewReport" onclick="newReport()"><i
+                            class="fa-solid fa-plus"></i> Nuevo reporte</button>
+                </section>
+            </section>
+
+        </main>
+    </section>
+
+    <section class="full-preview" id="fullPreview">
+        <article class="fp-box">
+            <header class="fp-header">
+                <p style="font-size:15px;font-weight:700" id="fpModalTitle"></p>
+                <button class="fp-close" onclick="closeFullPreview()"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            <p style="font-size:12px;color:var(--t2);margin-bottom:16px" id="fpModalSub"></p>
+            <section class="fp-grid" id="fpModalGrid"></section>
+            <article class="spark-wrap" style="margin-top:14px">
+                <p class="spark-label">Evolución del rendimiento</p>
+                <svg class="sparkline" id="sparkModal" viewBox="0 0 460 70" preserveAspectRatio="none"
+                    style="height:70px"></svg>
+            </article>
+        </article>
+    </section>
+
+    <aside class="toast" id="toast">
+        <i class="fa-solid fa-circle-check" id="toastIcon"></i>
+        <span id="toastMsg"></span>
+    </aside>
+
+    <script src="js/reportes.js"></script>
+</body>
+
+</html>
