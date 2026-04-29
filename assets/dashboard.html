@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VolleyAI - Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+  <header class="logo">
+    <span class="logo-icon"></span>
+    <section class="logo-text">
+      <strong class="brand">VolleyAI</strong>
+      <small class="role">Entrenador</small>
+    </section>
+  </header>
+
+  <nav class="sidebar-nav">
+    <ul>
+      <li><a class="nav-item" href="dashboard.html">Dashboard</a></li>
+      <li><a class="nav-item" href="perfil.html">Perfil</a></li>
+      <li><a class="nav-item" href="gestion.html">Deportistas</a></li>
+      <li><a class="nav-item" href="horario.html">Horario</a></li>
+      <li><a class="nav-item" href="estadisticas.html">Estadísticas</a></li>
+      <li><a class="nav-item" href="reportes.html">Reportes</a></li>
+      <li><a class="nav-item" href="analisis.html">Análisis IA</a></li>
+      <li><a class="nav-item" href="configuracion.hmtl">Configuración</a></li>
+    </ul>
+  </nav>
+
+  <footer class="sidebar-user">
+    <span class="user-avatar">AL</span>
+    <section class="user-info">
+      <strong class="name">Agustín Luligo</strong>
+      <small class="user-role">Entrenador</small>
+    </section>
+  </footer>
+
+</aside>
+
+<main class="main">
+
+  <header class="topbar">
+
+    <section class="page-title-block">
+      <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      <p class="page-subtitle">Resumen general de tu equipo</p>
+    </section>
+
+    <section class="topbar-actions">
+
+      <section class="date-picker" id="datePicker" onclick="toggleDateDropdown()">
+         <span id="dateLabel">12 - 18 Mayo, 2025</span> ▾
+
+        <section class="date-dropdown" id="dateDropdown">
+          <button class="date-option selected" onclick="selectDate(event, '12 - 18 Mayo, 2025')">12 - 18 Mayo, 2025</button>
+          <button class="date-option" onclick="selectDate(event, '5 - 11 Mayo, 2025')">5 - 11 Mayo, 2025</button>
+          <button class="date-option" onclick="selectDate(event, '28 Abr - 4 Mayo, 2025')">28 Abr - 4 Mayo, 2025</button>
+          <button class="date-option" onclick="selectDate(event, 'Abril 2025')">Abril 2025</button>
+          <button class="date-option" onclick="selectDate(event, 'Mayo 2025')">Mayo 2025</button>
+        </section>
+
+      </section>
+
+      <button class="btn-new-session" onclick="openModal()">＋ Nueva sesión</button>
+
+    </section>
+
+  </header>
+
+  <section class="content">
+
+    <section class="kpi-grid">
+
+      <article class="kpi-card blue">
+        <span class="kpi-icon blue">👥</span>
+        <section class="kpi-data">
+          <p class="kpi-label">Total Deportistas</p>
+          <strong class="kpi-value" id="kpi-deportistas">24</strong>
+          <p class="kpi-sublabel">Activos</p>
+        </section>
+      </article>
+
+      <article class="kpi-card teal">
+        <span class="kpi-icon teal">✅</span>
+        <section class="kpi-data">
+          <p class="kpi-label">Sesiones esta semana</p>
+          <strong class="kpi-value" id="kpi-sesiones">15</strong>
+          <p class="kpi-sublabel">Completadas</p>
+        </section>
+      </article>
+
+      <article class="kpi-card green">
+        <span class="kpi-icon green">⏱</span>
+        <section class="kpi-data">
+          <p class="kpi-label">Asistencia promedio</p>
+          <strong class="kpi-value" id="kpi-asistencia">87%</strong>
+          <p class="kpi-delta positive">▲ +5% vs semana pasada</p>
+        </section>
+      </article>
+
+      <article class="kpi-card gold">
+        <span class="kpi-icon gold">📈</span>
+        <section class="kpi-data">
+          <p class="kpi-label">Rendimiento promedio</p>
+          <strong class="kpi-value" id="kpi-rendimiento">78%</strong>
+          <p class="kpi-delta positive">▲ +8% vs semana pasada</p>
+        </section>
+      </article>
+
+    </section>
+
+    <section class="bottom-grid">
+
+      <article class="panel">
+        <header style="display:flex;align-items:center;justify-content:space-between;">
+          <h3 class="panel-title">Rendimiento por semana</h3>
+        </header>
+
+        <section class="chart-container">
+          <canvas id="performanceChart"></canvas>
+
+          <aside class="chart-tooltip" id="chartTooltip">
+            <p id="tooltipLabel" style="color:var(--text-secondary);font-size:11px;"></p>
+            <strong class="tooltip-val" id="tooltipVal"></strong>
+          </aside>
+        </section>
+      </article>
+
+      <article class="panel">
+        <section>
+          <span class="panel-title">Comparativa de jugadores</span>
+          <span class="panel-subtitle">(Rendimiento promedio)</span>
+        </section>
+
+        <section class="player-list" id="playerList"></section>
+      </article>
+
+      <article class="panel">
+        <h3 class="panel-title">Actividad reciente</h3>
+
+        <section class="activity-list" id="activityList"></section>
+
+      </article>
+
+    </section>
+
+  </section>
+
+</main>
+
+<section class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+
+  <section class="modal">
+
+    <header class="modal-header">
+      <h3 class="modal-title">Nueva Sesión</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </header>
+
+    <section class="form-group">
+      <label class="form-label">Tipo de sesión</label>
+      <select class="form-select" id="sessionType">
+        <option>Entrenamiento general</option>
+        <option>Entrenamiento de defensa</option>
+        <option>Entrenamiento de ataque</option>
+        <option>Entrenamiento de saque</option>
+        <option>Partido amistoso</option>
+        <option>Análisis táctico</option>
+      </select>
+    </section>
+
+    <section class="form-row">
+      <section class="form-group">
+        <label class="form-label">Fecha</label>
+        <input class="form-input" type="date" id="sessionDate">
+      </section>
+
+      <section class="form-group">
+        <label class="form-label">Hora</label>
+        <input class="form-input" type="time" id="sessionTime" value="10:00">
+      </section>
+    </section>
+
+    <section class="form-group">
+      <label class="form-label">Duración (minutos)</label>
+      <input class="form-input" type="number" value="90" id="sessionDuration">
+    </section>
+
+    <section class="form-group">
+      <label class="form-label">Notas</label>
+      <input class="form-input" type="text" id="sessionNotes">
+    </section>
+
+    <footer class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveSession()">Crear sesión</button>
+    </footer>
+
+  </section>
+
+</section>
+
+<aside class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <span id="toastMsg">Sesión creada exitosamente</span>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

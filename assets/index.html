@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VolleyAI – Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-gem">🏐</div>
+    <div class="logo-txt">
+      <div class="l1">VolleyAI</div>
+      <div class="l2">Entrenador</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-section-label">Principal</div>
+    <button class="nav-btn active" onclick="showPage('dashboard', this)"><span class="ic"></span> Dashboard</button>
+    <button class="nav-btn" onclick="showPage('perfil', this)"><span class="ic"></span> Perfil</button>
+    <button class="nav-btn" onclick="showPage('deportistas', this)"><span class="ic"></span> Deportistas</button>
+    <button class="nav-btn" onclick="showPage('horario', this)"><span class="ic"></span> Horario</button>
+
+    <div class="nav-section-label" style="margin-top:10px">Análisis</div>
+    <button class="nav-btn" onclick="showPage('estadisticas', this)"><span class="ic"></span> Estadísticas</button>
+    <button class="nav-btn" onclick="showPage('reportes', this)"><span class="ic"></span> Reportes</button>
+    <button class="nav-btn" onclick="showPage('ia', this)"><span class="ic"></span> Análisis IA </button>
+
+    <div class="nav-section-label" style="margin-top:10px">Sistema</div>
+    <button class="nav-btn" onclick="showPage('config', this)"><span class="ic"></span> Configuración</button>
+  </nav>
+
+  <div class="sidebar-user" onclick="showPage('perfil', document.querySelector('[onclick*=perfil]'))">
+    <div class="su-avatar">AL</div>
+    <div class="su-info">
+      <div class="su-name">Agustín Luligo</div>
+      <div class="su-role">Entrenador principal</div>
+    </div>
+    <div class="su-dot"></div>
+  </div>
+</aside>
+
+<!-- ════════════════════════════════════
+  MAIN
+════════════════════════════════════ -->
+<div class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-title" id="pageTitle">Dashboard</div>
+      <div class="tb-sub" id="pageSub">Resumen general de tu equipo</div>
+    </div>
+    <div class="tb-right">
+      <div class="date-wrap">
+        <button class="date-btn" id="dateBtn" onclick="toggleDate()">
+          📅 <span id="dateLabel">12 – 18 Mayo, 2025</span>
+          <span class="caret">▾</span>
+        </button>
+        <div class="date-dropdown" id="dateDD">
+          <div class="date-opt selected" onclick="pickDate(this,'12 – 18 Mayo, 2025')">12 – 18 Mayo, 2025 <span class="check">✓</span></div>
+          <div class="date-opt" onclick="pickDate(this,'5 – 11 Mayo, 2025')">5 – 11 Mayo, 2025 <span class="check">✓</span></div>
+          <div class="date-opt" onclick="pickDate(this,'28 Abr – 4 Mayo, 2025')">28 Abr – 4 Mayo, 2025 <span class="check">✓</span></div>
+          <div class="date-opt" onclick="pickDate(this,'Abril 2025')">Abril 2025 <span class="check">✓</span></div>
+          <div class="date-opt" onclick="pickDate(this,'Últimas 4 semanas')">Últimas 4 semanas <span class="check">✓</span></div>
+        </div>
+      </div>
+      <button class="icon-btn" title="Notificaciones" onclick="toast('Tienes 3 notificaciones nuevas','info')">
+        🔔 <span class="notif-dot"></span>
+      </button>
+      <button class="icon-btn" title="Búsqueda" onclick="toast('Búsqueda global próximamente','info')">🔍</button>
+      <button class="btn-primary" onclick="openModal('session')">＋ Nueva sesión</button>
+    </div>
+  </div>
+
+  <!-- ── DASHBOARD PAGE ── -->
+  <div class="page active" id="page-dashboard">
+    <div class="content">
+      <!-- KPI -->
+      <div class="kpi-row">
+        <div class="kpi c-blue">
+          <div class="kpi-ico">👥</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Total Deportistas</div>
+            <div class="kpi-val" id="kv-dep">0</div>
+            <div class="kpi-sub">Activos</div>
+          </div>
+        </div>
+        <div class="kpi c-teal">
+          <div class="kpi-ico">✅</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Sesiones esta semana</div>
+            <div class="kpi-val" id="kv-ses">0</div>
+            <div class="kpi-sub">Completadas</div>
+          </div>
+        </div>
+        <div class="kpi c-green">
+          <div class="kpi-ico">⏱</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Asistencia promedio</div>
+            <div class="kpi-val" id="kv-asi">0%</div>
+            <div class="kpi-delta up" id="kd-asi">▲ +5% vs semana pasada</div>
+          </div>
+        </div>
+        <div class="kpi c-gold">
+          <div class="kpi-ico">📈</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Rendimiento promedio</div>
+            <div class="kpi-val" id="kv-ren">0%</div>
+            <div class="kpi-delta up" id="kd-ren">▲ +8% vs semana pasada</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANELS -->
+      <div class="grid3">
+
+        <!-- Chart -->
+        <div class="panel">
+          <div class="panel-hd">
+            <div>
+              <div class="panel-title">Rendimiento por semana</div>
+              <div class="panel-sub">Últimas 5 semanas</div>
+            </div>
+            <button class="panel-action" onclick="toast('Exportando gráfico…','info')">Exportar</button>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartPerf"></canvas>
+          </div>
+        </div>
+
+        <!-- Players -->
+        <div class="panel">
+          <div class="panel-hd">
+            <div>
+              <div class="panel-title">Comparativa de jugadores</div>
+              <div class="panel-sub">Rendimiento promedio</div>
+            </div>
+            <button class="panel-action" onclick="showPage('deportistas', document.querySelector('[onclick*=deportistas]'))">Ver todos</button>
+          </div>
+          <div class="player-list" id="playerList"></div>
+        </div>
+
+        <!-- Activity -->
+        <div class="panel">
+          <div class="panel-hd">
+            <div class="panel-title">Actividad reciente</div>
+          </div>
+          <div class="activity-list" id="activityList"></div>
+          <button class="see-all-link" onclick="showPage('estadisticas', document.querySelector('[onclick*=estadisticas]'))">Ver todas ›</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PERFIL PAGE ── -->
+  <div class="page" id="page-perfil">
+    <div class="page-content">
+      <div class="profile-header">
+        <div class="profile-av">AL</div>
+        <div class="profile-info">
+          <h2>Agustín Luligo</h2>
+          <p>Entrenador principal · Club Atlético Popayán</p>
+          <div class="profile-tags">
+            <span class="profile-tag">Entrenador</span>
+            <span class="profile-tag">Nivel 3</span>
+            <span class="profile-tag">5 años</span>
+          </div>
+        </div>
+        <button class="btn-primary" style="margin-left:auto" onclick="openModal('perfil')">✏️ Editar perfil</button>
+      </div>
+      <div class="profile-stats-row">
+        <div class="profile-stat"><div class="psv" style="color:var(--blue2)">24</div><div class="psk">Deportistas</div></div>
+        <div class="profile-stat"><div class="psv" style="color:var(--teal)">87%</div><div class="psk">Asistencia</div></div>
+        <div class="profile-stat"><div class="psv" style="color:var(--gold)">78%</div><div class="psk">Rendimiento</div></div>
+        <div class="profile-stat"><div class="psv" style="color:var(--green)">15</div><div class="psk">Sesiones/semana</div></div>
+      </div>
+      <div class="settings-grid">
+        <div class="settings-section">
+          <div class="settings-title">Información personal</div>
+          <div class="form-field"><label class="field-label">Nombre completo</label><input class="field-input" value="Agustín Luligo"></div>
+          <div class="form-field"><label class="field-label">Correo electrónico</label><input class="field-input" type="email" value="agustin@volleyai.com"></div>
+          <div class="form-field"><label class="field-label">Teléfono</label><input class="field-input" value="+57 310 000 0000"></div>
+          <button class="btn-save-settings" onclick="toast('Perfil actualizado correctamente','success')">Guardar cambios</button>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">Logros recientes</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="background:var(--bg2);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center"><span style="font-size:24px">🏆</span><div><div style="font-size:13px;font-weight:600">Mejor entrenador</div><div style="font-size:11px;color:var(--txt1)">Torneo Regional 2024</div></div></div>
+            <div style="background:var(--bg2);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center"><span style="font-size:24px">⭐</span><div><div style="font-size:13px;font-weight:600">+8% rendimiento</div><div style="font-size:11px;color:var(--txt1)">Esta semana</div></div></div>
+            <div style="background:var(--bg2);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center"><span style="font-size:24px">🎯</span><div><div style="font-size:13px;font-weight:600">100 sesiones</div><div style="font-size:11px;color:var(--txt1)">Completadas este año</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── DEPORTISTAS PAGE ── -->
+  <div class="page" id="page-deportistas">
+    <div class="page-content">
+      <div class="search-bar-row">
+        <div class="search-input-wrap">
+          <span class="si-icon">🔍</span>
+          <input class="search-input" id="searchAth" placeholder="Buscar deportista..." oninput="filterAthletes(this.value)">
+        </div>
+        <select class="filter-btn" id="posFilter" onchange="filterAthletes(document.getElementById('searchAth').value)">
+          <option value="">Todas las posiciones</option>
+          <option value="Líbero">Líbero</option>
+          <option value="Central">Central</option>
+          <option value="Opuesto">Opuesto</option>
+          <option value="Pasador">Pasador</option>
+          <option value="Receptor">Receptor</option>
+        </select>
+        <button class="btn-primary" onclick="openModal('athlete')">＋ Agregar deportista</button>
+      </div>
+      <div class="athletes-grid" id="athletesGrid"></div>
+    </div>
+  </div>
+
+  <!-- ── HORARIO PAGE ── -->
+  <div class="page" id="page-horario">
+    <div class="page-content">
+      <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:16px;flex:1;min-height:0">
+        <div class="panel" style="gap:16px">
+          <div class="cal-header">
+            <button class="cal-nav" onclick="changeMonth(-1)">‹</button>
+            <div class="cal-month" id="calMonth">Mayo 2025</div>
+            <button class="cal-nav" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-hd">
+            <div>
+              <div class="panel-title">Sesiones</div>
+              <div class="panel-sub" id="calDayLabel">Semana del 12 al 18 de Mayo</div>
+            </div>
+            <button class="panel-action" onclick="openModal('session')">＋ Nueva</button>
+          </div>
+          <div class="sessions-list" id="sessionsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ESTADÍSTICAS PAGE ── -->
+  <div class="page" id="page-estadisticas">
+    <div class="page-content">
+      <div class="stats-grid">
+        <div class="panel">
+          <div class="panel-hd">
+            <div class="panel-title">Evolución de rendimiento</div>
+            <button class="panel-action" onclick="toast('Exportando datos…','info')">Exportar CSV</button>
+          </div>
+          <div class="stats-chart-wrap"><canvas id="chartEvo"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-hd"><div class="panel-title">Distribución por posición</div></div>
+          <div class="stats-chart-wrap"><canvas id="chartPos"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-hd"><div class="panel-title">Asistencia mensual</div></div>
+          <div class="stats-chart-wrap"><canvas id="chartAsi"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="panel-hd"><div class="panel-title">Top rendimiento</div></div>
+          <div class="player-list" id="statsTopList" style="flex:1;overflow-y:auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── REPORTES PAGE ── -->
+  <div class="page" id="page-reportes">
+    <div class="page-content">
+      <div class="report-list" id="reportList"></div>
+    </div>
+  </div>
+
+  <!-- ── ANÁLISIS IA PAGE ── -->
+  <div class="page" id="page-ia">
+    <div class="page-content" style="padding-bottom:0">
+      <div class="panel" style="flex:1;min-height:0;overflow:hidden">
+        <div class="panel-hd">
+          <div>
+            <div class="panel-title">🤖 Análisis IA</div>
+            <div class="panel-sub">Asistente inteligente para tu equipo</div>
+          </div>
+          <button class="panel-action" onclick="clearChat()">Limpiar chat</button>
+        </div>
+        <div class="ia-chat" id="iaChat"></div>
+        <div class="ia-input-row">
+          <input class="ia-input" id="iaInput" placeholder="Pregunta sobre tu equipo..." onkeydown="if(event.key==='Enter')sendMsg()">
+          <button class="ia-send" onclick="sendMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CONFIGURACIÓN PAGE ── -->
+  <div class="page" id="page-config">
+    <div class="page-content">
+      <div class="settings-grid">
+        <div class="settings-section">
+          <div class="settings-title">⚙️ General</div>
+          <div class="setting-row">
+            <div><div class="setting-label">Notificaciones push</div><div class="setting-desc">Recibir alertas del equipo</div></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-label">Modo oscuro</div><div class="setting-desc">Tema oscuro activado</div></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-label">Análisis automático IA</div><div class="setting-desc">Análisis semanal automático</div></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-label">Sincronización en tiempo real</div><div class="setting-desc">Datos actualizados al instante</div></div>
+            <div class="toggle" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">👤 Cuenta</div>
+          <div class="form-field"><label class="field-label">Club / Organización</label><input class="field-input" value="Club Atlético Popayán"></div>
+          <div class="form-field"><label class="field-label">Idioma</label>
+            <select class="field-select"><option>Español</option><option>English</option><option>Português</option></select>
+          </div>
+          <div class="form-field"><label class="field-label">Zona horaria</label>
+            <select class="field-select"><option>América/Bogotá (UTC-5)</option><option>América/Lima (UTC-5)</option><option>América/Buenos_Aires (UTC-3)</option></select>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">🔔 Notificaciones</div>
+          <div class="setting-row">
+            <div><div class="setting-label">Email semanal</div><div class="setting-desc">Resumen del equipo</div></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-label">Alertas de rendimiento</div><div class="setting-desc">Cuando un atleta baja de 60%</div></div>
+            <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-label">Recordatorio de sesión</div><div class="setting-desc">30 min antes de entrenar</div></div>
+            <div class="toggle" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-title">📊 Datos</div>
+          <div class="setting-row">
+            <div><div class="setting-label">Exportar datos</div><div class="setting-desc">Todos los datos del equipo</div></div>
+            <button class="panel-action" onclick="toast('Preparando exportación…','info')">Exportar</button>
+          </div>
+          <div class="setting-row">
+            <div><div class="setting-label">Copia de seguridad</div><div class="setting-desc">Última: hace 2 horas</div></div>
+            <button class="panel-action" onclick="toast('Copia de seguridad iniciada','success')">Hacer copia</button>
+          </div>
+          <div class="setting-row" style="border-bottom:none">
+            <div><div class="setting-label" style="color:var(--red)">Eliminar cuenta</div><div class="setting-desc">Esta acción es irreversible</div></div>
+            <button style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.25);color:var(--red);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;transition:all var(--transition)" onclick="toast('Acción cancelada por seguridad','warning')">Eliminar</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-save-settings" onclick="toast('Configuración guardada','success')">💾 Guardar configuración</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="overlay" id="overlay" onclick="overlayClick(event)">
+  <div class="modal" id="modalBox">
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<script src="js/main.js"></script>
+
+</body>
+</html>
