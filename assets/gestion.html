@@ -1,215 +1,255 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>VolleyAI – Gestión de Deportistas</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
-<link rel="stylesheet" href="css/gestion.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VolleyAI – Gestión de Deportistas</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="css/gestion.css">
 
 </head>
+
 <body>
 
-<section class="app">
+  <section class="app">
 
-<aside class="sidebar">
+    <aside class="sidebar">
+      <div class="sb-logo">
+        <img class="sb-logo-icon" src="img/WhatsApp Image 2026-04-29 at 1.41.26 PM.jpeg" alt="">
+        <div>
+          <div class="sb-logo-name">VolleyAI</div>
+          <div class="sb-logo-role">Entrenador</div>
+        </div>
+      </div>
 
-  <header class="logo">
-    <span class="logo-icon"></span>
-    <section class="logo-text">
-      <strong class="brand">VolleyAI</strong>
-      <small class="role">Entrenador</small>
-    </section>
-  </header>
+      <nav class="sb-nav">
+        <div class="sb-group-label">Principal</div>
+        <a class="nav-item" href="dashboard.html">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="perfil.html">
+          <i class="fa-solid fa-user"></i>
+          <span>Perfil</span>
+        </a>
+        <a class="nav-item active" href="gestion.html">
+          <i class="fa-solid fa-people-group"></i>
+          <span>Deportistas</span>
+        </a>
+        <a class="nav-item" href="horario.html">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>Horario</span>
+        </a>
 
-  <nav class="sidebar-nav">
-    <ul>
-      <li><a class="nav-item" href="dashboard.html">Dashboard</a></li>
-      <li><a class="nav-item" href="perfil.html">Perfil</a></li>
-      <li><a class="nav-item" href="gestion.html">Deportistas</a></li>
-      <li><a class="nav-item" href="horario.html">Horario</a></li>
-      <li><a class="nav-item" href="estadisticas.html">Estadísticas</a></li>
-      <li><a class="nav-item" href="reportes.html">Reportes</a></li>
-      <li><a class="nav-item" href="analisis.html">Análisis IA</a></li>
-      <li><a class="nav-item" href="configuracion.hmtl">Configuración</a></li>
-    </ul>
-  </nav>
+        <div class="sb-group-label">Análisis</div>
+        <a class="nav-item" href="estadisticas.html">
+          <i class="fa-solid fa-chart-bar"></i>
+          <span>Estadísticas</span>
+        </a>
 
-  <footer class="sidebar-user">
-    <span class="user-avatar">AL</span>
-    <section class="user-info">
-      <strong class="name">Agustín Luligo</strong>
-      <small class="user-role">Entrenador</small>
-    </section>
-  </footer>
+        <a class="nav-item" href="rutinas.html">
+          <i class="fa-solid fa-dumbbell"></i>
+          <span>Rutinas</span>
+        </a>
 
-</aside>
+        <a class="nav-item" href="reportes.html">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Reportes</span>
+        </a>
+        <a class="nav-item" href="analis.html">
+          <i class="fa-solid fa-microchip"></i>
+          <span>Análisis IA</span>
+        </a>
 
-  <main class="main">
-    <h2 class="page-title">3. Gestión de Deportistas</h2>
+        <div class="sb-group-label">Sistema</div>
+        <a class="nav-item" href="configuracion.html">
+          <i class="fa-solid fa-gear"></i>
+          <span>Configuración</span>
+        </a>
+      </nav>
 
-    <section class="content-row">
+      <div class="sb-footer">
+        <div class="sb-avatar">AL</div>
+        <div class="sb-foot-info">
+          <div class="sb-foot-name">Agustín Luligo</div>
+          <div class="sb-foot-role">Entrenador principal</div>
+        </div>
+        <span class="sb-online-dot"></span>
+      </div>
+    </aside>
 
-      <article class="table-panel">
-        <header class="toolbar">
-          <label class="search-wrap">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input class="search-inp" id="searchInp" type="text" placeholder="Buscar deportista..."/>
-          </label>
-          <select class="filter-sel" id="catFilter">
-            <option value="">Categoría</option>
+
+
+    <main class="main">
+      <h2 class="page-title">3. Gestión de Deportistas</h2>
+
+      <section class="content-row">
+
+        <article class="table-panel">
+          <header class="toolbar">
+            <label class="search-wrap">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input class="search-inp" id="searchInp" type="text" placeholder="Buscar deportista..." />
+            </label>
+            <select class="filter-sel" id="catFilter">
+              <option value="">Categoría</option>
+              <option value="Juvenil">Juvenil</option>
+              <option value="Mayor">Mayor</option>
+              <option value="Infantil">Infantil</option>
+            </select>
+            <select class="filter-sel" id="stateFilter">
+              <option value="">Estado</option>
+              <option value="Activo">Activo</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+            <button class="btn-add" onclick="openAdd()">
+              <i class="fa-solid fa-plus"></i> Agregar deportista
+            </button>
+          </header>
+
+          <section class="table-wrap">
+            <table class="athletes-table">
+              <thead>
+                <tr>
+                  <th>Foto</th>
+                  <th>Nombre</th>
+                  <th>Edad</th>
+                  <th>Categoría</th>
+                  <th>Nivel</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+            <p class="empty-msg" id="emptyMsg" style="display:none">No se encontraron deportistas.</p>
+          </section>
+        </article>
+
+        <aside class="detail-panel" id="detailPanel">
+          <section class="detail-empty" id="detailEmpty">
+            <i class="fa-solid fa-user-slash" style="font-size:28px"></i>
+            <p style="font-size:13px">Selecciona un deportista para ver su información</p>
+          </section>
+          <section id="detailContent" style="display:none;flex-direction:column;flex:1">
+            <header class="detail-header">
+              <span class="detail-av" id="dAv"></span>
+              <p class="detail-name" id="dName"></p>
+              <p class="detail-pos" id="dPos"></p>
+              <p class="detail-meta" id="dMeta"></p>
+            </header>
+            <section class="detail-stats">
+              <p class="stat-block-label">Rendimiento promedio</p>
+              <p class="perf-row">
+                <span class="perf-big" id="dPerf"></span>
+                <span class="perf-up" id="dTrend"></span>
+              </p>
+              <article class="stat-line">
+                <span class="stat-key">Asistencia</span>
+                <span class="stat-val" id="dAsis"></span>
+              </article>
+              <article class="stat-line">
+                <span class="stat-key">Sesiones completadas</span>
+                <span class="stat-val" id="dSes"></span>
+              </article>
+              <article class="stat-line">
+                <span class="stat-key">Nivel</span>
+                <span class="stat-val" id="dNivel"></span>
+              </article>
+            </section>
+            <button class="btn-profile" onclick="showFullProfile()">Ver perfil completo</button>
+          </section>
+        </aside>
+
+      </section>
+    </main>
+  </section>
+
+  <section class="modal-overlay" id="formModal">
+    <article class="modal">
+      <h3 class="modal-title" id="modalTitle">Agregar Deportista</h3>
+      <section class="form-grid">
+        <label class="field-label full">
+          Nombre completo
+          <input class="field-inp" id="fNombre" placeholder="Ej. Juan Pérez" />
+        </label>
+        <label class="field-label">
+          Edad
+          <input class="field-inp" id="fEdad" type="number" min="10" max="60" placeholder="17" />
+        </label>
+        <label class="field-label">
+          Posición
+          <input class="field-inp" id="fPos" placeholder="Opuesto, Líbero…" />
+        </label>
+        <label class="field-label">
+          Categoría
+          <select class="field-sel" id="fCat">
             <option value="Juvenil">Juvenil</option>
             <option value="Mayor">Mayor</option>
             <option value="Infantil">Infantil</option>
           </select>
-          <select class="filter-sel" id="stateFilter">
-            <option value="">Estado</option>
+        </label>
+        <label class="field-label">
+          Nivel
+          <select class="field-sel" id="fNivel">
+            <option value="Principiante">Principiante</option>
+            <option value="Intermedio">Intermedio</option>
+            <option value="Avanzado">Avanzado</option>
+          </select>
+        </label>
+        <label class="field-label">
+          Estado
+          <select class="field-sel" id="fEstado">
             <option value="Activo">Activo</option>
             <option value="Inactivo">Inactivo</option>
           </select>
-          <button class="btn-add" onclick="openAdd()">
-            <i class="fa-solid fa-plus"></i> Agregar deportista
-          </button>
-        </header>
+        </label>
+        <label class="field-label">
+          Rendimiento (%)
+          <input class="field-inp" id="fPerf" type="number" min="0" max="100" placeholder="85" />
+        </label>
+        <label class="field-label">
+          Asistencia (%)
+          <input class="field-inp" id="fAsis" type="number" min="0" max="100" placeholder="92" />
+        </label>
+        <label class="field-label">
+          Sesiones
+          <input class="field-inp" id="fSes" type="number" min="0" placeholder="24" />
+        </label>
+        <label class="field-label">
+          Tendencia (%)
+          <input class="field-inp" id="fTrend" type="number" placeholder="12" />
+        </label>
+      </section>
+      <footer class="modal-foot">
+        <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+        <button class="btn-save" onclick="saveAthlete()">Guardar</button>
+      </footer>
+    </article>
+  </section>
 
-        <section class="table-wrap">
-          <table class="athletes-table">
-            <thead>
-              <tr>
-                <th>Foto</th>
-                <th>Nombre</th>
-                <th>Edad</th>
-                <th>Categoría</th>
-                <th>Nivel</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="tableBody"></tbody>
-          </table>
-          <p class="empty-msg" id="emptyMsg" style="display:none">No se encontraron deportistas.</p>
-        </section>
-      </article>
+  <section class="modal-overlay" id="confirmModal">
+    <article class="confirm-box">
+      <i class="fa-solid fa-triangle-exclamation" style="font-size:28px;color:var(--red);margin-bottom:12px"></i>
+      <p class="confirm-msg">¿Eliminar deportista?</p>
+      <p class="confirm-sub" id="confirmName"></p>
+      <footer class="confirm-foot">
+        <button class="btn-cancel" onclick="closeConfirm()">Cancelar</button>
+        <button class="btn-danger" onclick="confirmDelete()">Eliminar</button>
+      </footer>
+    </article>
+  </section>
 
-      <aside class="detail-panel" id="detailPanel">
-        <section class="detail-empty" id="detailEmpty">
-          <i class="fa-solid fa-user-slash" style="font-size:28px"></i>
-          <p style="font-size:13px">Selecciona un deportista para ver su información</p>
-        </section>
-        <section id="detailContent" style="display:none;flex-direction:column;flex:1">
-          <header class="detail-header">
-            <span class="detail-av" id="dAv"></span>
-            <p class="detail-name" id="dName"></p>
-            <p class="detail-pos"  id="dPos"></p>
-            <p class="detail-meta" id="dMeta"></p>
-          </header>
-          <section class="detail-stats">
-            <p class="stat-block-label">Rendimiento promedio</p>
-            <p class="perf-row">
-              <span class="perf-big" id="dPerf"></span>
-              <span class="perf-up" id="dTrend"></span>
-            </p>
-            <article class="stat-line">
-              <span class="stat-key">Asistencia</span>
-              <span class="stat-val" id="dAsis"></span>
-            </article>
-            <article class="stat-line">
-              <span class="stat-key">Sesiones completadas</span>
-              <span class="stat-val" id="dSes"></span>
-            </article>
-            <article class="stat-line">
-              <span class="stat-key">Nivel</span>
-              <span class="stat-val" id="dNivel"></span>
-            </article>
-          </section>
-          <button class="btn-profile" onclick="showFullProfile()">Ver perfil completo</button>
-        </section>
-      </aside>
-
-    </section>
-  </main>
-</section>
-
-<section class="modal-overlay" id="formModal">
-  <article class="modal">
-    <h3 class="modal-title" id="modalTitle">Agregar Deportista</h3>
-    <section class="form-grid">
-      <label class="field-label full">
-        Nombre completo
-        <input class="field-inp" id="fNombre" placeholder="Ej. Juan Pérez"/>
-      </label>
-      <label class="field-label">
-        Edad
-        <input class="field-inp" id="fEdad" type="number" min="10" max="60" placeholder="17"/>
-      </label>
-      <label class="field-label">
-        Posición
-        <input class="field-inp" id="fPos" placeholder="Opuesto, Líbero…"/>
-      </label>
-      <label class="field-label">
-        Categoría
-        <select class="field-sel" id="fCat">
-          <option value="Juvenil">Juvenil</option>
-          <option value="Mayor">Mayor</option>
-          <option value="Infantil">Infantil</option>
-        </select>
-      </label>
-      <label class="field-label">
-        Nivel
-        <select class="field-sel" id="fNivel">
-          <option value="Principiante">Principiante</option>
-          <option value="Intermedio">Intermedio</option>
-          <option value="Avanzado">Avanzado</option>
-        </select>
-      </label>
-      <label class="field-label">
-        Estado
-        <select class="field-sel" id="fEstado">
-          <option value="Activo">Activo</option>
-          <option value="Inactivo">Inactivo</option>
-        </select>
-      </label>
-      <label class="field-label">
-        Rendimiento (%)
-        <input class="field-inp" id="fPerf" type="number" min="0" max="100" placeholder="85"/>
-      </label>
-      <label class="field-label">
-        Asistencia (%)
-        <input class="field-inp" id="fAsis" type="number" min="0" max="100" placeholder="92"/>
-      </label>
-      <label class="field-label">
-        Sesiones
-        <input class="field-inp" id="fSes" type="number" min="0" placeholder="24"/>
-      </label>
-      <label class="field-label">
-        Tendencia (%)
-        <input class="field-inp" id="fTrend" type="number" placeholder="12"/>
-      </label>
-    </section>
-    <footer class="modal-foot">
-      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
-      <button class="btn-save" onclick="saveAthlete()">Guardar</button>
-    </footer>
-  </article>
-</section>
-
-<section class="modal-overlay" id="confirmModal">
-  <article class="confirm-box">
-    <i class="fa-solid fa-triangle-exclamation" style="font-size:28px;color:var(--red);margin-bottom:12px"></i>
-    <p class="confirm-msg">¿Eliminar deportista?</p>
-    <p class="confirm-sub" id="confirmName"></p>
-    <footer class="confirm-foot">
-      <button class="btn-cancel" onclick="closeConfirm()">Cancelar</button>
-      <button class="btn-danger" onclick="confirmDelete()">Eliminar</button>
-    </footer>
-  </article>
-</section>
-
-<aside class="toast" id="toast">
-  <i class="fa-solid fa-circle-check"></i>
-  <span id="toastMsg"></span>
-</aside>
-<script src="js/gestion.js"></script>
+  <aside class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg"></span>
+  </aside>
+  <script src="js/gestion.js"></script>
 </body>
+
 </html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolleyAI – Análisis IA</title>
+    
+    <!-- Fuentes y estilos -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/analisis.css">
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- SIDEBAR - NAVEGACIÓN PRINCIPAL -->
+<!-- ============================================ -->
+<aside class="sidebar">
+    <header class="sb-logo">
+        <img class="sb-logo-icon" src="img/WhatsApp Image 2026-04-29 at 1.41.26 PM.jpeg" alt="VolleyAI Logo">
+        <div>
+            <div class="sb-logo-name">VolleyAI</div>
+            <div class="sb-logo-role">Entrenador</div>
+        </div>
+    </header>
+
+    <nav class="sb-nav">
+        <div class="sb-group-label">Principal</div>
+        <a class="nav-item" href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="perfil.html">
+            <i class="fa-solid fa-user"></i>
+            <span>Perfil</span>
+        </a>
+        <a class="nav-item" href="gestion.html">
+            <i class="fa-solid fa-people-group"></i>
+            <span>Deportistas</span>
+        </a>
+        <a class="nav-item" href="horario.html">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Horario</span>
+        </a>
+
+        <div class="sb-group-label">Análisis</div>
+        <a class="nav-item" href="estadisticas.html">
+            <i class="fa-solid fa-chart-bar"></i>
+            <span>Estadísticas</span>
+        </a>
+        <a class="nav-item" href="rutinas.html">
+            <i class="fa-solid fa-dumbbell"></i>
+            <span>Rutinas</span>
+        </a>
+        <a class="nav-item" href="reportes.html">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>Reportes</span>
+        </a>
+        <a class="nav-item active" href="analisis.html">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Análisis IA</span>
+        </a>
+
+        <div class="sb-group-label">Sistema</div>
+        <a class="nav-item" href="configuracion.html">
+            <i class="fa-solid fa-gear"></i>
+            <span>Configuración</span>
+        </a>
+    </nav>
+
+    <footer class="sb-footer">
+        <div class="sb-avatar">AL</div>
+        <div class="sb-foot-info">
+            <div class="sb-foot-name">Agustín Luligo</div>
+            <div class="sb-foot-role">Entrenador principal</div>
+        </div>
+        <span class="sb-online-dot"></span>
+    </footer>
+</aside>
+
+<!-- ============================================ -->
+<!-- MAIN CONTENT - CHAT IA -->
+<!-- ============================================ -->
+<main class="main">
+    
+    <!-- Cabecera del chat -->
+    <header class="chat-header">
+        <div class="chat-header-content">
+            <i class="fa-solid fa-microchip"></i>
+            <div class="chat-header-text">
+                <h1>Análisis IA</h1>
+                <p>Entrenador virtual especializado en voleibol</p>
+            </div>
+        </div>
+        <div class="chat-status">
+            <span class="status-dot online"></span>
+            <span>IA Conectada</span>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR DE MENSAJES -->
+    <section class="chat-messages" id="chat-messages">
+        <!-- Mensaje de bienvenida -->
+        <div class="message ai-message">
+            <div class="message-avatar">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div class="message-content">
+                <div class="message-sender">VolleyAI Coach</div>
+                <div class="message-text">
+                    ¡Hola! 👋 Soy tu entrenador personal de voleibol basado en IA.<br><br>
+                    
+                    Basado en tu perfil actual:<br>
+                    • Posición: <strong>Armador</strong><br>
+                    • Nivel: <strong>Intermedio</strong><br>
+                    • Objetivo: <strong>Mejorar salto</strong><br><br>
+                    
+                    Puedo ayudarte con:<br>
+                    ✅ Rutinas de entrenamiento personalizadas<br>
+                    ✅ Análisis técnico por posición<br>
+                    ✅ Recomendaciones para mejorar rendimiento<br>
+                    ✅ Respuesta a dudas tácticas<br><br>
+                    
+                    ¿En qué puedo ayudarte hoy? 🏐
+                </div>
+                <div class="message-time">Ahora</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Indicador de escritura de la IA -->
+    <div class="typing-indicator" id="typing-indicator">
+        <div class="message ai-message">
+            <div class="message-avatar">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div class="message-content">
+                <div class="message-sender">VolleyAI Coach</div>
+                <div class="typing-dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INPUT DE MENSAJE -->
+    <footer class="chat-input-area">
+        <div class="input-container">
+            <textarea 
+                id="message-input" 
+                placeholder="Escribe tu pregunta aquí... Ej: 'Cómo mejorar mi recepción' o 'Rutina de salto'"
+                rows="1"
+            ></textarea>
+            <button id="send-button" class="send-btn">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+        <div class="input-suggestions">
+            <button class="suggestion-chip" onclick="sendSuggestion('rutina salto')">
+                🦿 Rutina de salto
+            </button>
+            <button class="suggestion-chip" onclick="sendSuggestion('mejorar recepción')">
+                🏐 Mejorar recepción
+            </button>
+            <button class="suggestion-chip" onclick="sendSuggestion('plan semanal líbero')">
+                📅 Plan semanal
+            </button>
+            <button class="suggestion-chip" onclick="sendSuggestion('errores remate')">
+                ⚠️ Errores en remate
+            </button>
+        </div>
+    </footer>
+</main>
+
+<!-- Script principal -->
+<script src="js/analisis.js"></script>
+</body>
+</html>

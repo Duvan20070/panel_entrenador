@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VolleyAI – Configuración</title>
+<link rel="stylesheet" href="css/configuracion.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- BARRA LATERAL DE NAVEGACIÓN PRINCIPAL (SIDEBAR) -->
+<!-- ============================================ -->
+<aside class="sidebar">
+    <!-- Encabezado del sidebar con logo y nombre del entrenador -->
+    <header class="sb-logo">
+        <img class="sb-logo-icon" src="img/WhatsApp Image 2026-04-29 at 1.41.26 PM.jpeg" alt="Logo VolleyAI">
+        <div>
+            <div class="sb-logo-name">VolleyAI</div>
+            <div class="sb-logo-role">Entrenador</div>
+        </div>
+    </header>
+
+    <!-- Menú de navegación principal del sistema -->
+    <nav class="sb-nav">
+        <!-- Sección: Principal -->
+        <div class="sb-group-label">Principal</div>
+        <a class="nav-item" href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="perfil.html">
+            <i class="fa-solid fa-user"></i>
+            <span>Perfil</span>
+        </a>
+        <a class="nav-item" href="gestion.html">
+            <i class="fa-solid fa-people-group"></i>
+            <span>Deportistas</span>
+        </a>
+        <a class="nav-item" href="horario.html">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Horario</span>
+        </a>
+
+        <!-- Sección: Análisis -->
+        <div class="sb-group-label">Análisis</div>
+        <a class="nav-item" href="estadisticas.html">
+            <i class="fa-solid fa-chart-bar"></i>
+            <span>Estadísticas</span>
+        </a>
+        <a class="nav-item" href="rutinas.html">
+            <i class="fa-solid fa-dumbbell"></i>
+            <span>Rutinas</span>
+        </a>
+        <a class="nav-item" href="reportes.html">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>Reportes</span>
+        </a>
+        <a class="nav-item" href="analisis.html">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Análisis IA</span>
+        </a>
+
+        <!-- Sección: Sistema -->
+        <div class="sb-group-label">Sistema</div>
+        <a class="nav-item active" href="configuracion.html">
+            <i class="fa-solid fa-gear"></i>
+            <span>Configuración</span>
+        </a>
+    </nav>
+
+    <!-- Pie del sidebar: información del usuario actual -->
+    <footer class="sb-footer">
+        <div class="sb-avatar">AL</div>
+        <div class="sb-foot-info">
+            <div class="sb-foot-name">Agustín Luligo</div>
+            <div class="sb-foot-role">Entrenador principal</div>
+        </div>
+        <span class="sb-online-dot"></span>
+    </footer>
+</aside>
+
+<!-- ============================================ -->
+<!-- CONTENIDO PRINCIPAL DE LA PÁGINA -->
+<!-- ============================================ -->
+<main class="main">
+
+    <!-- BARRA SUPERIOR (TOP BAR) CON ACCIONES GLOBALES -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="page-title">⚙ <span>Configuración</span></div>
+            <div class="unsaved-badge" id="unsaved-badge">Cambios sin guardar</div>
+        </div>
+        <div class="topbar-actions">
+            <button class="btn btn-ghost" onclick="discardChanges()">↺ Descartar</button>
+            <button class="btn btn-primary" id="save-btn" onclick="saveAll()">Guardar cambios</button>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL DE CONFIGURACIÓN (NAVEGACIÓN + CONTENIDO) -->
+    <div class="content">
+
+        <!-- MENÚ DE NAVEGACIÓN SECUNDARIA (TABS DE CONFIGURACIÓN) -->
+        <nav class="settings-nav">
+            <!-- Cuenta -->
+            <div class="snav-label">Cuenta</div>
+            <div class="snav-item active" onclick="showSection('perfil',this)"><span class="sni"></span> Perfil</div>
+            <div class="snav-item" onclick="showSection('seguridad',this)"><span class="sni"></span> Seguridad</div>
+
+            <!-- Apariencia -->
+            <div class="snav-label">Apariencia</div>
+            <div class="snav-item" onclick="showSection('tema',this)"><span class="sni"></span> Tema</div>
+            <div class="snav-item" onclick="showSection('accesibilidad',this)"><span class="sni"></span> Accesibilidad</div>
+
+            <!-- Sistema -->
+            <div class="snav-label">Sistema</div>
+            <div class="snav-item" onclick="showSection('notificaciones',this)"><span class="sni"></span> Notificaciones</div>
+            <div class="snav-item" onclick="showSection('equipo',this)"><span class="sni"></span> Equipo</div>
+
+            <!-- Avanzado -->
+            <div class="snav-label">Avanzado</div>
+            <div class="snav-item" onclick="showSection('peligro',this)"><span class="sni"></span> Eliminar</div>
+        </nav>
+
+        <!-- CONTENEDOR DINÁMICO DONDE SE MUESTRA LA SECCIÓN SELECCIONADA -->
+        <section class="settings-content">
+
+            <!-- ================= PERFIL ================= -->
+            <div class="settings-section active" id="sec-perfil">
+                <header class="section-header">
+                    <div class="section-title">Perfil personal</div>
+                    <div class="section-desc">Administra tu información pública y datos de contacto.</div>
+                </header>
+
+                <!-- Tarjeta: Foto de perfil -->
+                <div class="setting-card">
+                    <div class="setting-card-title">Foto de perfil</div>
+                    <div class="avatar-section">
+                        <div class="avatar-preview" id="avatar-preview" onclick="cycleAvatar()">
+                            AL<div class="avatar-overlay"></div>
+                        </div>
+                        <div>
+                            <div class="avatar-name" id="profile-display-name">Agustín Luligo</div>
+                            <div class="avatar-role">Entrenador principal · VolleyAI</div>
+                            <div class="avatar-actions">
+                                <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="cycleAvatar()">Cambiar avatar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Emojis disponibles -->
+                    <div style="margin-top:10px">
+                        <div style="font-size:11px;color:var(--muted);margin-bottom:8px">EMOJIS DISPONIBLES</div>
+                        <div class="photo-options" id="emoji-options"></div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Información básica -->
+                <div class="setting-card">
+                    <div class="setting-card-title">Información básica</div>
+                    <div class="grid2" style="gap:12px">
+                        <div>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:5px">NOMBRE</div>
+                            <input class="field-input" id="f-nombre" value="Agustín" style="width:100%" oninput="markDirty();updateDisplayName()">
+                        </div>
+                        <div>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:5px">APELLIDO</div>
+                            <input class="field-input" id="f-apellido" value="Luligo" style="width:100%" oninput="markDirty();updateDisplayName()">
+                        </div>
+                        <div>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:5px">EMAIL</div>
+                            <input class="field-input" id="f-email" value="agustin@volleyai.com" type="email" style="width:100%" oninput="markDirty()">
+                        </div>
+                        <div>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:5px">TELÉFONO</div>
+                            <input class="field-input" id="f-telefono" value="+57 300 123 4567" style="width:100%" oninput="markDirty()">
+                        </div>
+                        <div>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:5px">ROL</div>
+                            <select class="field-select" id="f-rol" style="width:100%" onchange="markDirty()">
+                                <option selected>Entrenador principal</option>
+                                <option>Asistente técnico</option>
+                                <option>Preparador físico</option>
+                                <option>Analista de datos</option>
+                                <option>Director deportivo</option>
+                            </select>
+                        </div>
+                        <div>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:5px">ZONA HORARIA</div>
+                            <select class="field-select" id="f-tz" style="width:100%" onchange="markDirty()">
+                                <option>América/Bogotá (UTC-5)</option>
+                                <option>América/Buenos_Aires (UTC-3)</option>
+                                <option>América/Ciudad_de_México (UTC-6)</option>
+                                <option>Europa/Madrid (UTC+1)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Bio -->
+                    <div style="margin-top:12px">
+                        <div style="font-size:11px;color:var(--muted);margin-bottom:5px">BIO</div>
+                        <textarea class="field-input" id="f-bio" style="width:100%;resize:vertical;min-height:64px" oninput="markDirty()">Entrenador de voleibol con 8 años de experiencia en formación de atletas de alto rendimiento.</textarea>
+                    </div>
+                    <!-- Etiquetas / especialidades -->
+                    <div style="margin-top:12px">
+                        <div style="font-size:11px;color:var(--muted);margin-bottom:5px">ETIQUETAS / ESPECIALIDADES</div>
+                        <div class="tag-input-wrap" id="tag-wrap" onclick="document.getElementById('tag-input').focus()">
+                            <span class="tag">Saque<span class="tag-x" onclick="removeTag(this)">×</span></span>
+                            <span class="tag">Táctica<span class="tag-x" onclick="removeTag(this)">×</span></span>
+                            <span class="tag">Alto rendimiento<span class="tag-x" onclick="removeTag(this)">×</span></span>
+                            <input class="tag-input" id="tag-input" placeholder="Agregar..." onkeydown="addTag(event)" oninput="markDirty()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta: Preferencias regionales -->
+                <div class="setting-card">
+                    <div class="setting-card-title">Preferencias regionales</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Idioma del sistema</div><div class="field-desc">Idioma de la interfaz y reportes</div></div>
+                        <select class="field-select" onchange="markDirty()"><option selected>Español</option><option>English</option><option>Português</option></select>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Formato de fecha</div><div class="field-desc">Cómo se muestran las fechas</div></div>
+                        <select class="field-select" onchange="markDirty()"><option selected>DD/MM/YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Sistema de unidades</div><div class="field-desc">Métrico o imperial</div></div>
+                        <select class="field-select" onchange="markDirty()"><option selected>Métrico (kg, cm)</option><option>Imperial (lb, ft)</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SEGURIDAD ================= -->
+            <div class="settings-section" id="sec-seguridad">
+                <header class="section-header">
+                    <div class="section-title">Seguridad</div>
+                    <div class="section-desc">Protege tu cuenta con contraseñas seguras y autenticación en dos pasos.</div>
+                </header>
+
+                <!-- Contraseña -->
+                <div class="setting-card">
+                    <div class="setting-card-title">Contraseña</div>
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                        <div>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:5px">CONTRASEÑA ACTUAL</div>
+                            <input class="field-input" type="password" id="f-pass-current" placeholder="••••••••" style="width:100%" oninput="markDirty()">
+                        </div>
+                        <div>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:5px">NUEVA CONTRASEÑA</div>
+                            <input class="field-input" type="password" id="f-pass-new" placeholder="••••••••" style="width:100%" oninput="checkPasswordStrength(this.value)">
+                        </div>
+                        <div>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:5px">CONFIRMAR CONTRASEÑA</div>
+                            <input class="field-input" type="password" id="f-pass-confirm" placeholder="••••••••" style="width:100%" oninput="markDirty()">
+                        </div>
+                        <!-- Barra de fortaleza de contraseña -->
+                        <div>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:5px">FORTALEZA</div>
+                            <div style="height:5px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden">
+                                <div id="pass-strength-bar" style="height:100%;border-radius:99px;width:0%;transition:all .4s;background:var(--danger)"></div>
+                            </div>
+                            <div id="pass-strength-label" style="font-size:11px;color:var(--muted);margin-top:4px"></div>
+                        </div>
+                        <button class="btn btn-success" style="align-self:flex-start" onclick="changePassword()">Cambiar contraseña</button>
+                    </div>
+                </div>
+
+                <!-- Autenticación de dos factores (2FA) -->
+                <div class="setting-card">
+                    <div class="setting-card-title">📱 Autenticación de dos factores</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Activar 2FA</div><div class="field-desc">Protección adicional al iniciar sesión</div></div>
+                        <label class="toggle"><input type="checkbox" onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">2FA por SMS</div><div class="field-desc">Código de verificación vía mensaje de texto</div></div>
+                        <label class="toggle"><input type="checkbox" checked onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">2FA por app autenticadora</div><div class="field-desc">Google Authenticator, Authy, etc.</div></div>
+                        <label class="toggle"><input type="checkbox" onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                </div>
+
+                <!-- Sesiones activas -->
+                <div class="setting-card">
+                    <div class="setting-card-title">Sesiones activas</div>
+                    <div id="sessions-list"></div>
+                    <button class="btn btn-danger" style="margin-top:12px" onclick="closeAllSessions()">Cerrar todas las sesiones</button>
+                </div>
+            </div>
+
+            <!-- ================= PLAN ================= -->
+            <div class="settings-section" id="sec-plan">
+                <header class="section-header">
+                    <div class="section-title">Plan & Facturación</div>
+                    <div class="section-desc">Gestiona tu suscripción y métodos de pago.</div>
+                </header>
+                <div class="setting-card">
+                    <div class="setting-card-title">Selecciona tu plan</div>
+                    <div class="plan-cards" id="plan-cards"></div>
+                </div>
+                <div class="setting-card">
+                    <div class="setting-card-title">Método de pago</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Tarjeta guardada</div><div class="field-desc">Visa •••• •••• •••• 4242 — Vence 08/27</div></div>
+                        <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="toast('','Redirigiendo al portal de pagos…','var(--accent2)')">Editar</button>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Próxima factura</div><div class="field-desc">$29 USD — 1 de junio, 2026</div></div>
+                        <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="toast('','Descargando historial…','var(--accent5)')">Historial</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TEMA ================= -->
+            <div class="settings-section" id="sec-tema">
+                <header class="section-header">
+                    <div class="section-title">Tema & Apariencia</div>
+                    <div class="section-desc">Personaliza la apariencia visual de VolleyAI a tu gusto.</div>
+                </header>
+
+                <!-- Modo de pantalla -->
+                <div class="setting-card">
+                    <div class="setting-card-title">Modo de pantalla</div>
+                    <div class="theme-options" id="theme-options"></div>
+                </div>
+
+                <!-- Color de acento -->
+                <div class="setting-card">
+                    <div class="setting-card-title">Color de acento</div>
+                    <div class="accent-options" id="accent-options"></div>
+                    <div style="margin-top:12px;display:flex;align-items:center;gap:10px">
+                        <div style="font-size:12px;color:var(--muted)">Color personalizado:</div>
+                        <div class="color-swatch" id="custom-swatch" style="background:#7c5cfc">
+                            <input type="color" value="#7c5cfc" oninput="applyCustomAccent(this.value)" onchange="markDirty()">
+                        </div>
+                        <div class="color-hex" id="custom-hex">#7C5CFC</div>
+                    </div>
+                </div>
+
+                <!-- Densidad de interfaz -->
+                <div class="setting-card">
+                    <div class="setting-card-title">📐 Densidad de interfaz</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Tamaño de fuente</div><div class="field-desc">Ajusta el tamaño base del texto</div></div>
+                        <div class="range-wrap">
+                            <input class="range-input" type="range" min="12" max="18" value="14" id="font-size-range" oninput="updateFontSize(this.value)">
+                            <div class="range-val" id="font-size-val">14px</div>
+                        </div>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Compacto</div><div class="field-desc">Reduce el espaciado entre elementos</div></div>
+                        <label class="toggle"><input type="checkbox" id="compact-toggle" onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Animaciones</div><div class="field-desc">Activa efectos y transiciones</div></div>
+                        <label class="toggle"><input type="checkbox" checked onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Fondo degradado</div><div class="field-desc">Gradiente sutil en el fondo de pantalla</div></div>
+                        <label class="toggle"><input type="checkbox" checked id="bg-grad-toggle" onchange="toggleBgGradient(this.checked)"><div class="toggle-slider"></div></label>
+                    </div>
+                </div>
+
+                <!-- Imagen de fondo personalizada -->
+                <div class="setting-card">
+                    <div class="setting-card-title">🖼 Imagen de fondo personalizada</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Subir imagen</div><div class="field-desc">JPG, PNG — máx. 5 MB</div></div>
+                        <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="toast('','Función de carga disponible en versión Pro','var(--accent4)')">📎 Subir</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= ACCESIBILIDAD ================= -->
+            <div class="settings-section" id="sec-accesibilidad">
+                <header class="section-header">
+                    <div class="section-title">Accesibilidad</div>
+                    <div class="section-desc">Adapta VolleyAI a tus necesidades visuales y de navegación.</div>
+                </header>
+                <div class="setting-card">
+                    <div class="setting-card-title">👁 Visual</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Alto contraste</div><div class="field-desc">Mayor contraste de colores para mejor visibilidad</div></div>
+                        <label class="toggle"><input type="checkbox" onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Modo daltónico</div><div class="field-desc">Ajuste de paleta para daltonismo</div></div>
+                        <select class="field-select" onchange="markDirty()"><option>Desactivado</option><option>Deuteranopia</option><option>Protanopia</option><option>Tritanopia</option></select>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Reducir movimiento</div><div class="field-desc">Minimiza animaciones y transiciones</div></div>
+                        <label class="toggle"><input type="checkbox" onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Cursor grande</div><div class="field-desc">Aumenta el tamaño del cursor del sistema</div></div>
+                        <label class="toggle"><input type="checkbox" onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= NOTIFICACIONES ================= -->
+            <div class="settings-section" id="sec-notificaciones">
+                <header class="section-header">
+                    <div class="section-title">Notificaciones</div>
+                    <div class="section-desc">Controla qué alertas recibes y por qué canal.</div>
+                </header>
+
+                <!-- Canales -->
+                <div class="setting-card">
+                    <div class="setting-card-title">Canales</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Notificaciones push</div><div class="field-desc">Alertas en el navegador</div></div>
+                        <label class="toggle"><input type="checkbox" checked onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Notificaciones por email</div><div class="field-desc">Resumen diario y alertas importantes</div></div>
+                        <label class="toggle"><input type="checkbox" checked onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">SMS</div><div class="field-desc">Solo alertas críticas al teléfono registrado</div></div>
+                        <label class="toggle"><input type="checkbox" onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Sonido de notificaciones</div><div class="field-desc">Audio al recibir alertas</div></div>
+                        <label class="toggle"><input type="checkbox" checked onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                </div>
+
+                <!-- Tipo de alertas -->
+                <div class="setting-card">
+                    <div class="setting-card-title">Tipo de alertas</div>
+                    <div id="notif-types"></div>
+                </div>
+
+                <!-- Modo no molestar -->
+                <div class="setting-card">
+                    <div class="setting-card-title">Modo no molestar</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Activar automáticamente</div><div class="field-desc">Silencia notificaciones en horario configurado</div></div>
+                        <label class="toggle"><input type="checkbox" onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Inicio</div></div>
+                        <input class="field-input" type="time" value="22:00" onchange="markDirty()">
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Fin</div></div>
+                        <input class="field-input" type="time" value="07:00" onchange="markDirty()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= EQUIPO ================= -->
+            <div class="settings-section" id="sec-equipo">
+                <header class="section-header">
+                    <div class="section-title">Equipo</div>
+                    <div class="section-desc">Gestiona los miembros, roles y permisos del equipo técnico.</div>
+                </header>
+                <div class="setting-card">
+                    <div class="setting-card-title">Miembros del equipo</div>
+                    <div style="overflow-x:auto">
+                        <table class="member-table" id="member-table"></table>
+                    </div>
+                    <div style="margin-top:14px;display:flex;gap:10px">
+                        <input class="field-input" id="invite-email" placeholder="correo@ejemplo.com" style="flex:1">
+                        <select class="field-select" id="invite-role" style="min-width:140px">
+                            <option>Asistente</option>
+                            <option>Entrenador</option>
+                            <option>Analista</option>
+                        </select>
+                        <button class="btn btn-primary" style="padding:8px 16px;font-size:13px" onclick="inviteMember()">✉ Invitar</button>
+                    </div>
+                </div>
+                <div class="setting-card">
+                    <div class="setting-card-title">Permisos globales</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Asistentes pueden editar rutinas</div></div>
+                        <label class="toggle"><input type="checkbox" onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Asistentes ven estadísticas completas</div></div>
+                        <label class="toggle"><input type="checkbox" checked onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Analistas pueden exportar reportes</div></div>
+                        <label class="toggle"><input type="checkbox" checked onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= INTEGRACIONES ================= -->
+            <div class="settings-section" id="sec-integraciones">
+                <header class="section-header">
+                    <div class="section-title">Integraciones</div>
+                    <div class="section-desc">Conecta VolleyAI con tus herramientas favoritas.</div>
+                </header>
+                <div id="integrations-list"></div>
+                <div class="setting-card">
+                    <div class="setting-card-title">API Key</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Tu clave de API</div><div class="field-desc">Úsala para conectar apps externas</div></div>
+                    </div>
+                    <div class="api-key-wrap" style="margin-top:6px">
+                        <div class="api-key-val" id="api-key-display">vly_••••••••••••••••••••••••••••••••</div>
+                        <button class="api-copy-btn" onclick="toggleApiKey()">👁 Mostrar</button>
+                        <button class="api-copy-btn" onclick="copyApiKey()">Copiar</button>
+                    </div>
+                    <button class="btn btn-danger" style="margin-top:12px;font-size:13px" onclick="openModal('regenerateKey')">Regenerar clave</button>
+                </div>
+            </div>
+
+            <!-- ================= ATAJOS DE TECLADO ================= -->
+            <div class="settings-section" id="sec-atajos">
+                <header class="section-header">
+                    <div class="section-title">Atajos de teclado</div>
+                    <div class="section-desc">Navega rápidamente por VolleyAI con estos atajos.</div>
+                </header>
+                <div class="setting-card">
+                    <div class="setting-card-title">Atajos globales</div>
+                    <div id="shortcuts-list"></div>
+                </div>
+            </div>
+
+            <!-- ================= DATOS ================= -->
+            <div class="settings-section" id="sec-datos">
+                <header class="section-header">
+                    <div class="section-title">Datos & Almacenamiento</div>
+                    <div class="section-desc">Gestiona tus datos, copias de seguridad y exportaciones.</div>
+                </header>
+                <div class="setting-card">
+                    <div class="setting-card-title">Almacenamiento</div>
+                    <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+                        <span style="font-size:13px">Usado: <strong>2.4 GB</strong> de 10 GB</span>
+                        <span style="font-size:12px;color:var(--muted)">24%</span>
+                    </div>
+                    <div class="storage-bar"><div class="storage-fill" style="width:24%"></div></div>
+                    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+                        <button class="btn btn-ghost" onclick="toast('','Preparando exportación…','var(--accent2)')">Exportar datos</button>
+                        <button class="btn btn-ghost" onclick="toast('','Iniciando respaldo…','var(--accent5)')">Backup en la nube</button>
+                        <button class="btn btn-ghost" onclick="toast('','Caché limpiado correctamente','var(--accent5)')">Limpiar caché</button>
+                    </div>
+                </div>
+                <div class="setting-card">
+                    <div class="setting-card-title">Opciones de datos</div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Backup automático</div><div class="field-desc">Respaldo diario en la nube</div></div>
+                        <label class="toggle"><input type="checkbox" checked onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Análisis de uso anónimo</div><div class="field-desc">Ayúdanos a mejorar VolleyAI</div></div>
+                        <label class="toggle"><input type="checkbox" checked onchange="markDirty()"><div class="toggle-slider"></div></label>
+                    </div>
+                    <div class="field-row">
+                        <div class="field-info"><div class="field-name">Frecuencia de backup</div></div>
+                        <select class="field-select" onchange="markDirty()"><option selected>Diario</option><option>Semanal</option><option>Mensual</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= ZONA ELIMINAR ================= -->
+            <div class="settings-section" id="sec-peligro">
+                <header class="section-header">
+                    <div class="section-title">Zona peligrosa</div>
+                    <div class="section-desc">Acciones irreversibles. Procede con extrema cautela.</div>
+                </header>
+                <div class="danger-zone">
+                    <div class="setting-card-title" style="color:var(--danger)">Acciones irreversibles</div>
+                    <div class="danger-item">
+                        <div class="field-info"><div class="field-name">Eliminar todos los reportes</div><div class="field-desc">Borra permanentemente todos los reportes generados</div></div>
+                        <button class="btn btn-danger" onclick="openModal('deleteReports')">Eliminar</button>
+                    </div>
+                    <div class="danger-item">
+                        <div class="field-info"><div class="field-name">Restablecer configuración</div><div class="field-desc">Vuelve a los valores predeterminados de fábrica</div></div>
+                        <button class="btn btn-danger" onclick="openModal('resetConfig')">↺ Restablecer</button>
+                    </div>
+                    <div class="danger-item">
+                        <div class="field-info"><div class="field-name">Desactivar cuenta temporalmente</div><div class="field-desc">Pausa tu cuenta — tus datos se conservan</div></div>
+                        <button class="btn btn-danger" onclick="openModal('deactivate')">⏸ Desactivar</button>
+                    </div>
+                    <div class="danger-item" style="border-bottom:none">
+                        <div class="field-info"><div class="field-name" style="color:var(--danger)">Eliminar cuenta permanentemente</div><div class="field-desc">Borra todos tus datos. Esta acción no se puede deshacer.</div></div>
+                        <button class="btn btn-danger" onclick="openModal('deleteAccount')">¡Eliminar cuenta!</button>
+                    </div>
+                </div>
+            </div>
+
+        </section> 
+    </div> 
+</main> 
+
+<!-- ============================================ -->
+<!-- MODAL DE CONFIRMACIÓN PARA ACCIONES DE ELIMINAR -->
+<!-- ============================================ -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOut(event)">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-title" id="modal-title"></div>
+        <div class="modal-desc" id="modal-desc"></div>
+        <div id="modal-extra"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+    </div>
+</div>
+
+<!-- CONTENEDOR DE NOTIFICACIONES TIPO TOAST -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="js/configuracion.js"></script>
+</body>
+</html>

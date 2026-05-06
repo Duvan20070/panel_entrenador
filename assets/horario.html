@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VolleyAI – Horario</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="css/horario.css"/>
+</head>
+<body>
+
+<main class="app">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+      <div class="sb-logo">
+        <img class="sb-logo-icon" src="img/WhatsApp Image 2026-04-29 at 1.41.26 PM.jpeg" alt="">
+        <div>
+          <div class="sb-logo-name">VolleyAI</div>
+          <div class="sb-logo-role">Entrenador</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <div class="sb-group-label">Principal</div>
+        <a class="nav-item" href="dashboard.html">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="perfil.html">
+          <i class="fa-solid fa-user"></i>
+          <span>Perfil</span>
+        </a>
+        <a class="nav-item " href="gestion.html">
+          <i class="fa-solid fa-people-group"></i>
+          <span>Deportistas</span>
+        </a>
+        <a class="nav-item active" href="horario.html">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>Horario</span>
+        </a>
+
+        <div class="sb-group-label">Análisis</div>
+        <a class="nav-item" href="estadisticas.html">
+          <i class="fa-solid fa-chart-bar"></i>
+          <span>Estadísticas</span>
+        </a>
+
+        <a class="nav-item" href="rutinas.html">
+          <i class="fa-solid fa-dumbbell"></i>
+          <span>Rutinas</span>
+        </a>
+
+        <a class="nav-item" href="reportes.html">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Reportes</span>
+        </a>
+        <a class="nav-item" href="anals.html">
+          <i class="fa-solid fa-microchip"></i>
+          <span>Análisis IA</span>
+        </a>
+
+        <div class="sb-group-label">Sistema</div>
+        <a class="nav-item" href="configuracion.html">
+          <i class="fa-solid fa-gear"></i>
+          <span>Configuración</span>
+        </a>
+      </nav>
+
+      <div class="sb-footer">
+        <div class="sb-avatar">AL</div>
+        <div class="sb-foot-info">
+          <div class="sb-foot-name">Agustín Luligo</div>
+          <div class="sb-foot-role">Entrenador principal</div>
+        </div>
+        <span class="sb-online-dot"></span>
+      </div>
+    </aside>
+
+
+  <!-- ══ MAIN ══ -->
+  <section class="main">
+    <h2 class="page-section-label">4. Calendario / Horario</h2>
+
+    <section class="cal-layout">
+
+      <!-- ── CALENDAR AREA ── -->
+      <article class="cal-area">
+
+        <!-- Controls bar -->
+        <header class="cal-controls">
+          <section class="ctrl-left">
+            <button class="ctrl-btn" id="btnPrev" title="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="ctrl-btn" id="btnNext" title="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+            <button class="ctrl-btn ctrl-eye" id="btnToday" title="Ir a hoy"><i class="fa-regular fa-eye"></i></button>
+            <button class="ctrl-pill" id="btnHoy" onclick="goToday()">Hoy</button>
+          </section>
+          <section class="ctrl-center">
+            <button class="month-label" id="monthLabel" onclick="openMonthPicker()">
+              Mayo 2025 <i class="fa-solid fa-chevron-down" style="font-size:11px"></i>
+            </button>
+          </section>
+          <section class="ctrl-right">
+            <button class="view-btn active" id="btnSemana" onclick="setView('semana')">Semana</button>
+            <button class="view-btn" id="btnMes" onclick="setView('mes')">Mes</button>
+          </section>
+        </header>
+
+        <!-- Calendar grid -->
+        <section class="cal-grid-wrap">
+          <!-- SEMANA VIEW -->
+          <section id="viewSemana" class="cal-view">
+            <aside class="time-col" id="timeCol"></aside>
+            <section class="days-grid" id="daysGrid"></section>
+          </section>
+
+          <!-- MES VIEW -->
+          <section id="viewMes" class="cal-view" style="display:none">
+            <section class="month-grid" id="monthGrid"></section>
+          </section>
+        </section>
+      </article>
+
+      <!-- ── SIDEBAR PANEL ── -->
+      <aside class="events-panel">
+        <h3 class="ep-title">Próximos eventos</h3>
+        <section class="ep-list" id="epList"></section>
+        <button class="btn-nuevo" onclick="openNewEvent()">
+          <i class="fa-solid fa-plus"></i> Nuevo evento
+        </button>
+      </aside>
+
+    </section>
+  </section>
+</main>
+
+<!-- ══ MONTH PICKER MODAL ══ -->
+<aside class="overlay" id="overlayMonth" onclick="closeMonthPicker()">
+  <article class="modal modal-sm" onclick="event.stopPropagation()">
+    <header class="modal-head">
+      <h4 class="modal-title">Seleccionar mes</h4>
+      <button class="modal-close" onclick="closeMonthPicker()"><i class="fa-solid fa-xmark"></i></button>
+    </header>
+    <section class="month-picker-grid" id="monthPickerGrid"></section>
+    <footer style="margin-top:14px;display:flex;align-items:center;justify-content:center;gap:12px">
+      <button class="ctrl-btn" id="mpPrevYear"><i class="fa-solid fa-chevron-left"></i></button>
+      <span id="mpYear" style="font-size:14px;font-weight:700;color:var(--t1)"></span>
+      <button class="ctrl-btn" id="mpNextYear"><i class="fa-solid fa-chevron-right"></i></button>
+    </footer>
+  </article>
+</aside>
+
+<!-- ══ EVENT MODAL (crear / editar) ══ -->
+<aside class="overlay" id="overlayEvent" onclick="closeEventModal()">
+  <article class="modal" onclick="event.stopPropagation()">
+    <header class="modal-head">
+      <h4 class="modal-title" id="eventModalTitle"><i class="fa-solid fa-calendar-plus"></i> Nuevo evento</h4>
+      <button class="modal-close" onclick="closeEventModal()"><i class="fa-solid fa-xmark"></i></button>
+    </header>
+    
+    <form class="form-grid">
+      <label class="field form-full">
+        <span class="field-label">Nombre del evento</span>
+        <input class="field-inp" id="evNombre" placeholder="Ej. Entrenamiento técnico"/>
+      </label>
+      
+      <label class="field">
+        <span class="field-label">Tipo</span>
+        <select class="field-sel" id="evTipo">
+          <option value="Entrenamiento">Entrenamiento</option>
+          <option value="Competencia">Competencia</option>
+          <option value="Reunión">Reunión</option>
+          <option value="Otro">Otro</option>
+        </select>
+      </label>
+      
+      <label class="field">
+        <span class="field-label">Lugar</span>
+        <input class="field-inp" id="evLugar" placeholder="Cancha 1, Liga Regional…"/>
+      </label>
+      
+      <label class="field">
+        <span class="field-label">Fecha</span>
+        <input class="field-inp" id="evFecha" type="date"/>
+      </label>
+      
+      <label class="field">
+        <span class="field-label">Hora inicio</span>
+        <input class="field-inp" id="evHoraI" type="time" value="08:00"/>
+      </label>
+      
+      <label class="field">
+        <span class="field-label">Hora fin</span>
+        <input class="field-inp" id="evHoraF" type="time" value="10:00"/>
+      </label>
+      
+      <label class="field form-full">
+        <span class="field-label">Notas</span>
+        <textarea class="field-ta" id="evNotas" rows="2" placeholder="Detalles adicionales…"></textarea>
+      </label>
+    </form>
+    
+    <footer class="modal-foot">
+      <button class="btn-danger-sm" id="btnDeleteEvent" style="display:none" onclick="deleteCurrentEvent()">
+        <i class="fa-solid fa-trash"></i> Eliminar
+      </button>
+      <button class="btn-ghost" onclick="closeEventModal()">Cancelar</button>
+      <button class="btn-primary" onclick="saveEvent()">Guardar</button>
+    </footer>
+  </article>
+</aside>
+
+<!-- ══ TOAST ══ -->
+<aside class="toast" id="toast">
+  <i class="fa-solid fa-circle-check" id="toastIcon"></i>
+  <span id="toastMsg"></span>
+</aside>
+
+<script src="js/horario.js"></script>
+</body>
+</html>

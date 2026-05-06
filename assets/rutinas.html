@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VolleyAI – Panel de Rutinas</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/rutinas.css">
+</head>
+
+<body>
+
+  <!-- ============================================ -->
+  <!-- BARRA LATERAL DE NAVEGACIÓN PRINCIPAL (SIDEBAR) -->
+  <!-- ============================================ -->
+  <aside class="sidebar">
+    <!-- Encabezado del sidebar con logo y nombre del entrenador -->
+    <header class="sb-logo">
+      <img class="sb-logo-icon" src="img/WhatsApp Image 2026-04-29 at 1.41.26 PM.jpeg" alt="Logo VolleyAI">
+      <div>
+        <div class="sb-logo-name">VolleyAI</div>
+        <div class="sb-logo-role">Entrenador</div>
+      </div>
+    </header>
+
+    <!-- Menú de navegación principal del sistema -->
+    <nav class="sb-nav">
+      <!-- Sección: Principal -->
+      <div class="sb-group-label">Principal</div>
+      <a class="nav-item" href="dashboard.html">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" href="perfil.html">
+        <i class="fa-solid fa-user"></i>
+        <span>Perfil</span>
+      </a>
+      <a class="nav-item" href="gestion.html">
+        <i class="fa-solid fa-people-group"></i>
+        <span>Deportistas</span>
+      </a>
+      <a class="nav-item" href="horario.html">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Horario</span>
+      </a>
+
+      <!-- Sección: Análisis -->
+      <div class="sb-group-label">Análisis</div>
+      <a class="nav-item" href="estadisticas.html">
+        <i class="fa-solid fa-chart-bar"></i>
+        <span>Estadísticas</span>
+      </a>
+      <a class="nav-item active" href="rutinas.html">
+        <i class="fa-solid fa-dumbbell"></i>
+        <span>Rutinas</span>
+      </a>
+      <a class="nav-item" href="reportes.html">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Reportes</span>
+      </a>
+      <a class="nav-item" href="analiis.html">
+        <i class="fa-solid fa-microchip"></i>
+        <span>Análisis IA</span>
+      </a>
+
+      <!-- Sección: Sistema -->
+      <div class="sb-group-label">Sistema</div>
+      <a class="nav-item" href="configuracion.html">
+        <i class="fa-solid fa-gear"></i>
+        <span>Configuración</span>
+      </a>
+    </nav>
+
+    <!-- Pie del sidebar: información del usuario actual -->
+    <footer class="sb-footer">
+      <div class="sb-avatar">AL</div>
+      <div class="sb-foot-info">
+        <div class="sb-foot-name">Agustín Luligo</div>
+        <div class="sb-foot-role">Entrenador principal</div>
+      </div>
+      <span class="sb-online-dot"></span>
+    </footer>
+  </aside>
+
+  <!-- ============================================ -->
+  <!-- CONTENIDO PRINCIPAL: PANEL DE RUTINAS -->
+  <!-- ============================================ -->
+  <main class="main">
+
+    <!-- CABECERA DE LA PÁGINA -->
+    <header class="page-header">
+      <div class="page-title">Panel de <span>Rutinas</span></div>
+      <div class="header-badge">
+        <div class="pulse"></div> Sistema activo
+      </div>
+    </header>
+
+    <!-- FILA DE ESTADÍSTICAS RÁPIDAS (dinámico con JS) -->
+    <div class="stats-row" id="stats-row"></div>
+
+    <!-- ================= CALENDARIO SEMANAL ================= -->
+    <article class="card" style="margin-bottom:10px;animation-delay:.05s">
+      <header class="card-title">
+        <span class="card-title-icon"></span> Semana actual — Distribución de rutinas
+      </header>
+      <!-- Calendario generado por JS -->
+      <div class="week-cal" id="week-cal"></div>
+      <!-- Leyenda del calendario -->
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;display:flex;gap:14px">
+        <span style="display:flex;align-items:center;gap:5px">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block"></span>
+          Con rutina
+        </span>
+        <span style="display:flex;align-items:center;gap:5px">
+          <span style="width:8px;height:8px;border-radius:50%;background:var(--border);display:inline-block"></span>
+          Sin rutina
+        </span>
+      </div>
+    </article>
+
+    <!-- ================= COLUMNAS: FORMULARIO + PRESETS ================= -->
+    <div class="layout">
+
+      <!-- COLUMNA IZQUIERDA: FORMULARIO PARA CREAR NUEVA RUTINA -->
+      <article class="card" style="animation-delay:.1s">
+        <div class="card-glow"></div>
+        <header class="card-title">
+          <span class="card-title-icon"></span> Nueva rutina
+        </header>
+
+        <!-- Fila: Deportista + Tipo de entrenamiento -->
+        <div class="form-grid" style="margin-bottom:10px">
+          <div class="field">
+            <label class="field-label">Deportista</label>
+            <select class="field-select" id="f-athlete">
+              <option value="">Seleccionar...</option>
+              <option>Juan García</option>
+              <option>María López</option>
+              <option>Carlos Ruiz</option>
+              <option>Sofía Mendez</option>
+              <option>Andrés Mora</option>
+              <option>Todo el equipo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">Tipo de entrenamiento</label>
+            <select class="field-select" id="f-type" onchange="updateFormByType()">
+              <option value="">Seleccionar...</option>
+              <option>Técnico</option>
+              <option>Físico</option>
+              <option>Táctico</option>
+              <option>Potencia</option>
+              <option>Resistencia</option>
+              <option>Recuperación</option>
+              <option>Precompetencia</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Nombre de la rutina -->
+        <div class="field" style="margin-bottom:10px">
+          <label class="field-label">Nombre de la rutina</label>
+          <input class="field-input" type="text" id="f-name" placeholder="Ej: Entrenamiento de saque explosivo…">
+        </div>
+
+        <!-- Hora de inicio + Duración -->
+        <div class="form-grid" style="margin-bottom:10px">
+          <div class="field">
+            <label class="field-label">Hora de inicio</label>
+            <div class="time-picker-row">
+              <div class="time-block">
+                <label>HH</label>
+                <input class="time-input" type="number" id="f-hour" min="0" max="23" value="08" maxlength="2">
+              </div>
+              <div class="time-separator">:</div>
+              <div class="time-block">
+                <label>MM</label>
+                <input class="time-input" type="number" id="f-min" min="0" max="59" value="00" maxlength="2">
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Duración</label>
+            <div class="duration-pills" id="duration-pills">
+              <div class="dur-pill" onclick="selectDur(this,'30 min')">30 min</div>
+              <div class="dur-pill" onclick="selectDur(this,'45 min')">45 min</div>
+              <div class="dur-pill selected" onclick="selectDur(this,'60 min')">60 min</div>
+              <div class="dur-pill" onclick="selectDur(this,'90 min')">90 min</div>
+              <div class="dur-pill" onclick="selectDur(this,'2 hrs')">2 hrs</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intensidad (slider) -->
+        <div class="field" style="margin-bottom:10px">
+          <label class="field-label">Intensidad</label>
+          <div class="intensity-wrap">
+            <input class="intensity-slider" type="range" id="f-intensity" min="1" max="10" value="6" oninput="updateIntensity()">
+            <div class="intensity-labels">
+              <span>Suave</span>
+              <span>Moderado</span>
+              <span>Máximo</span>
+            </div>
+            <div class="intensity-val" id="intensity-val" style="color:var(--accent4)">6 / 10</div>
+          </div>
+        </div>
+
+        <!-- Ejercicios incluidos (tags dinámicos) -->
+        <div class="field" style="margin-bottom:10px">
+          <label class="field-label">Ejercicios incluidos</label>
+          <div class="ex-tags" id="ex-tags"></div>
+        </div>
+
+        <!-- Notas u observaciones -->
+        <div class="field" style="margin-bottom:12px">
+          <label class="field-label">Notas / Observaciones</label>
+          <textarea class="field-textarea" id="f-notes" placeholder="Indicaciones especiales, lesiones a considerar…"></textarea>
+        </div>
+
+        <!-- Botón guardar -->
+        <button class="btn-primary" onclick="saveRoutine()">GUARDAR RUTINA</button>
+      </article>
+
+      <!-- COLUMNA DERECHA: PRESETS, PROGRESO, SUGERENCIAS IA -->
+      <div style="display:flex;flex-direction:column;gap:12px">
+        
+        <!-- Rutinas prediseñadas -->
+        <article class="card" style="animation-delay:.15s">
+          <header class="card-title">
+            <span class="card-title-icon"></span> Rutinas prediseñadas
+          </header>
+          <div class="presets-scroll" id="presets-scroll"></div>
+        </article>
+
+        <!-- Anillos de progreso semanal del equipo -->
+        <article class="card" style="animation-delay:.2s">
+          <header class="card-title">
+            <span class="card-title-icon"></span> Progreso semanal del equipo
+          </header>
+          <div class="progress-rings" id="progress-rings"></div>
+          <div style="font-size:11px;color:var(--muted);text-align:center">
+            Porcentaje de rutinas completadas por tipo
+          </div>
+        </article>
+
+        <!-- Sugerencia de IA -->
+        <article class="card" style="animation-delay:.25s;border-color:rgba(124,92,252,0.25)">
+          <header class="card-title">
+            <span class="card-title-icon"></span> Sugerencia IA
+          </header>
+          <div id="ai-tip" style="font-size:13px;color:var(--muted);line-height:1.6"></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ================= LISTADO DE RUTINAS REGISTRADAS ================= -->
+    
+    <!-- Separador visual -->
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-label">Rutinas Registradas</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Encabezado del listado: contador + filtros -->
+    <header class="routines-header">
+      <div class="routines-count">Total: <span id="r-count">0</span> rutinas</div>
+      <div class="filter-pills" id="filter-pills"></div>
+    </header>
+
+    <!-- Grid dinámico donde se muestran las rutinas -->
+    <div class="routines-grid" id="routines-grid"></div>
+
+  </main>
+
+  <!-- ============================================ -->
+  <!-- MODAL PARA VER DETALLE DE RUTINA -->
+  <!-- ============================================ -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal" id="modal-body">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div class="modal-title" id="modal-title"></div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- CONTENEDOR DE NOTIFICACIONES TOAST -->
+  <!-- ============================================ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="js/rutinas.js"></script>
+</body>
+
+</html>

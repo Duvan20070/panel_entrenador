@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VolleyAI - Dashboard</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
 
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/dashboard.css">
@@ -12,37 +13,69 @@
 <body>
 
 <aside class="sidebar">
+            <div class="sb-logo">
+                <img class="sb-logo-icon" src="img/WhatsApp Image 2026-04-29 at 1.41.26 PM.jpeg" alt="">
+                <div>
+                    <div class="sb-logo-name">VolleyAI</div>
+                    <div class="sb-logo-role">Entrenador</div>
+                </div>
+            </div>
 
-  <header class="logo">
-    <span class="logo-icon"></span>
-    <section class="logo-text">
-      <strong class="brand">VolleyAI</strong>
-      <small class="role">Entrenador</small>
-    </section>
-  </header>
+            <nav class="sb-nav">
+                <div class="sb-group-label">Principal</div>
+                <a class="nav-item active" href="dashboard.html">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-item" href="perfil.html">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Perfil</span>
+                </a>
+                <a class="nav-item" href="gestion.html">
+                    <i class="fa-solid fa-people-group"></i>
+                    <span>Deportistas</span>
+                </a>
+                <a class="nav-item " href="horario.html">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Horario</span>
+                </a>
 
-  <nav class="sidebar-nav">
-    <ul>
-      <li><a class="nav-item" href="dashboard.html">Dashboard</a></li>
-      <li><a class="nav-item" href="perfil.html">Perfil</a></li>
-      <li><a class="nav-item" href="gestion.html">Deportistas</a></li>
-      <li><a class="nav-item" href="horario.html">Horario</a></li>
-      <li><a class="nav-item" href="estadisticas.html">Estadísticas</a></li>
-      <li><a class="nav-item" href="reportes.html">Reportes</a></li>
-      <li><a class="nav-item" href="analisis.html">Análisis IA</a></li>
-      <li><a class="nav-item" href="configuracion.hmtl">Configuración</a></li>
-    </ul>
-  </nav>
+                <div class="sb-group-label">Análisis</div>
+                <a class="nav-item" href="estadisticas.html">
+                    <i class="fa-solid fa-chart-bar"></i>
+                    <span>Estadísticas</span>
+                </a>
+                
+                <a class="nav-item" href="rutinas.html">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <span>Rutinas</span>
+                </a>
 
-  <footer class="sidebar-user">
-    <span class="user-avatar">AL</span>
-    <section class="user-info">
-      <strong class="name">Agustín Luligo</strong>
-      <small class="user-role">Entrenador</small>
-    </section>
-  </footer>
+                <a class="nav-item " href="reportes.html">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Reportes</span>
+                </a>
+                <a class="nav-item" href="analisis.html">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Análisis IA</span>
+                </a>
 
-</aside>
+                <div class="sb-group-label">Sistema</div>
+                <a class="nav-item" href="configuracion.html">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+
+            <div class="sb-footer">
+                <div class="sb-avatar">AL</div>
+                <div class="sb-foot-info">
+                    <div class="sb-foot-name">Agustín Luligo</div>
+                    <div class="sb-foot-role">Entrenador principal</div>
+                </div>
+                <span class="sb-online-dot"></span>
+            </div>
+        </aside>
 
 <main class="main">
 
@@ -56,7 +89,7 @@
     <section class="topbar-actions">
 
       <section class="date-picker" id="datePicker" onclick="toggleDateDropdown()">
-         <span id="dateLabel">12 - 18 Mayo, 2025</span> ▾
+         <span id="dateLabel">Fechas</span> ▾
 
         <section class="date-dropdown" id="dateDropdown">
           <button class="date-option selected" onclick="selectDate(event, '12 - 18 Mayo, 2025')">12 - 18 Mayo, 2025</button>
@@ -68,7 +101,7 @@
 
       </section>
 
-      <button class="btn-new-session" onclick="openModal()">＋ Nueva sesión</button>
+      <button class="btn-new-session" onclick="openModal()"> Nueva sesión</button>
 
     </section>
 

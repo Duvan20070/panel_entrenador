@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VolleyAI – Estadísticas Avanzadas</title>
+<link rel="stylesheet" href="css/estadisticas.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- BARRA LATERAL DE NAVEGACIÓN PRINCIPAL (SIDEBAR) -->
+<!-- ============================================ -->
+<aside class="sidebar">
+    <!-- Encabezado del sidebar con logo y nombre del entrenador -->
+    <header class="sb-logo">
+        <img class="sb-logo-icon" src="img/WhatsApp Image 2026-04-29 at 1.41.26 PM.jpeg" alt="Logo VolleyAI">
+        <div>
+            <div class="sb-logo-name">VolleyAI</div>
+            <div class="sb-logo-role">Entrenador</div>
+        </div>
+    </header>
+
+    <!-- Menú de navegación principal del sistema -->
+    <nav class="sb-nav">
+        <!-- Sección: Principal -->
+        <div class="sb-group-label">Principal</div>
+        <a class="nav-item" href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="perfil.html">
+            <i class="fa-solid fa-user"></i>
+            <span>Perfil</span>
+        </a>
+        <a class="nav-item" href="gestion.html">
+            <i class="fa-solid fa-people-group"></i>
+            <span>Deportistas</span>
+        </a>
+        <a class="nav-item" href="horario.html">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Horario</span>
+        </a>
+
+        <!-- Sección: Análisis -->
+        <div class="sb-group-label">Análisis</div>
+        <a class="nav-item active" href="estadisticas.html">
+            <i class="fa-solid fa-chart-bar"></i>
+            <span>Estadísticas</span>
+        </a>
+        <a class="nav-item" href="rutinas.html">
+            <i class="fa-solid fa-dumbbell"></i>
+            <span>Rutinas</span>
+        </a>
+        <a class="nav-item" href="reportes.html">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>Reportes</span>
+        </a>
+        <a class="nav-item" href="aisis.html">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Análisis IA</span>
+        </a>
+
+        <!-- Sección: Sistema -->
+        <div class="sb-group-label">Sistema</div>
+        <a class="nav-item" href="configuracion.html">
+            <i class="fa-solid fa-gear"></i>
+            <span>Configuración</span>
+        </a>
+    </nav>
+
+    <!-- Pie del sidebar: información del usuario actual -->
+    <footer class="sb-footer">
+        <div class="sb-avatar">AL</div>
+        <div class="sb-foot-info">
+            <div class="sb-foot-name">Agustín Luligo</div>
+            <div class="sb-foot-role">Entrenador principal</div>
+        </div>
+        <span class="sb-online-dot"></span>
+    </footer>
+</aside>
+
+<!-- ============================================ -->
+<!-- CONTENIDO PRINCIPAL: ESTADÍSTICAS AVANZADAS -->
+<!-- ============================================ -->
+<main class="main">
+    <!-- Título principal de la página -->
+    <div class="page-title">5. Estadísticas Avanzadas</div>
+
+    <!-- ================= BARRA DE FILTROS ================= -->
+    <section class="filters-bar" aria-label="Filtros de estadísticas">
+        <!-- Filtro por rango de fechas -->
+        <div class="filter-group">
+            <label class="filter-label">Rango de fechas</label>
+            <select class="filter-select" id="filter-fecha" onchange="applyFilters()">
+                <option value="may1-18">01/05/2025 – 18/05/2025</option>
+                <option value="may1-31">01/05/2025 – 31/05/2025</option>
+                <option value="apr">Abril 2025</option>
+                <option value="all">Todo el año</option>
+            </select>
+        </div>
+
+        <!-- Filtro por deportista -->
+        <div class="filter-group">
+            <label class="filter-label">Deportista</label>
+            <select class="filter-select" id="filter-deportista" onchange="applyFilters()">
+                <option value="all">Todos</option>
+                <option value="Juan">Juan</option>
+                <option value="María">María</option>
+                <option value="Carlos">Carlos</option>
+                <option value="Sofía">Sofía</option>
+                <option value="Andrés">Andrés</option>
+            </select>
+        </div>
+
+        <!-- Filtro por tipo de ejercicio -->
+        <div class="filter-group">
+            <label class="filter-label">Tipo de ejercicio</label>
+            <select class="filter-select" id="filter-ejercicio" onchange="applyFilters()">
+                <option value="all">Todos</option>
+                <option value="Saque">Saque</option>
+                <option value="Recepción">Recepción</option>
+                <option value="Remate">Remate</option>
+                <option value="Bloqueo">Bloqueo</option>
+            </select>
+        </div>
+
+        <!-- Buscador por nombre de deportista -->
+        <div class="filter-group">
+            <label class="filter-label">Buscar deportista</label>
+            <input class="filter-input" id="filter-search" type="text" placeholder="Nombre..." oninput="applyFilters()">
+        </div>
+
+        <!-- Botón para restablecer todos los filtros -->
+        <button class="btn-reset" onclick="resetFilters()">↺ Resetear</button>
+    </section>
+
+    <!-- ================= TARJETAS RESUMEN (MINI CARDS) ================= -->
+    <!-- Contenedor dinámico donde JS generará las tarjetas de resumen -->
+    <div class="mini-cards" id="mini-cards"></div>
+
+    <!-- ================= GRÁFICOS SUPERIORES ================= -->
+    <div class="grid-top">
+        <!-- Gráfico de barras: Rendimiento promedio -->
+        <article class="card" style="animation-delay:.25s">
+            <header class="card-title">Rendimiento promedio</header>
+            <div class="bar-chart-wrapper">
+                <!-- Eje Y con porcentajes -->
+                <div class="y-axis">
+                    <div class="y-label">100%</div>
+                    <div class="y-label">75%</div>
+                    <div class="y-label">50%</div>
+                    <div class="y-label">25%</div>
+                    <div class="y-label">0%</div>
+                </div>
+                <!-- Gráfico de barras dinámico (JS) -->
+                <div class="bar-chart" id="bar-chart"></div>
+            </div>
+        </article>
+
+        <!-- Gráfico de líneas: Evolución de rendimiento -->
+        <article class="card" style="animation-delay:.3s">
+            <header class="card-title">Evolución de rendimiento</header>
+            <div class="line-chart-container">
+                <!-- SVG para el gráfico de líneas -->
+                <svg class="line-chart-svg" id="line-svg" viewBox="0 0 460 150" preserveAspectRatio="none"></svg>
+                <!-- Leyenda dinámica del gráfico -->
+                <div class="chart-legend" id="line-legend"></div>
+            </div>
+        </article>
+    </div>
+
+    <!-- ================= GRÁFICOS INFERIORES ================= -->
+    <div class="grid-bottom">
+        <!-- Gráfico de dona: Asistencia -->
+        <article class="card" style="animation-delay:.35s">
+            <header class="card-title">Asistencia</header>
+            <div class="donut-wrapper">
+                <!-- SVG para el gráfico de tipo dona -->
+                <svg class="donut-svg" id="donut-svg" viewBox="0 0 160 160"></svg>
+                <!-- Etiqueta central con el porcentaje -->
+                <div class="donut-label">
+                    <div class="donut-value" id="donut-val">87%</div>
+                    <div class="donut-sub">Promedio</div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Lista de tipos de ejercicios con sus estadísticas -->
+        <article class="card" style="animation-delay:.4s">
+            <header class="card-title">Tipos de ejercicios</header>
+            <div class="exercise-list" id="exercise-list"></div>
+        </article>
+
+        <!-- Lista de errores comunes detectados -->
+        <article class="card" style="animation-delay:.45s">
+            <header class="card-title">Errores comunes</header>
+            <div class="error-list" id="error-list"></div>
+        </article>
+    </div>
+</main>
+
+<!-- ============================================ -->
+<!-- TOOLTIP FLOTANTE PARA INFORMACIÓN ADICIONAL -->
+<!-- ============================================ -->
+<div class="tooltip" id="tooltip"></div>
+
+<script src="js/estadisticas.js"></script>
+</body>
+</html>
